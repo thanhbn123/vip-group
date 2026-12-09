@@ -244,7 +244,7 @@ test('/logistics/giao-hang-noi-dia/: bản đồ tự host, nhãn giá tạm tí
   assert.match(html, /Giá tạm tính, VIP xác nhận khi duyệt/);
   assert.match(html, /src="\/vendor\/leaflet\/leaflet\.js"/);
   assert.doesNotMatch(html, /unpkg|cdnjs|jsdelivr/);
-  assert.match(html, /img-src 'self' data: https:\/\/tile\.openstreetmap\.org https:\/\/\*\.tile\.openstreetmap\.org;/);
+  assert.match(html, /img-src 'self' data: https:\/\/tile\.openstreetmap\.org https:\/\/\*\.tile\.openstreetmap\.org https:\/\/\*\.basemaps\.cartocdn\.com;/);
   assert.match(html, /connect-src 'self';/);
   assert.doesNotMatch(html, /<form[^>]*action=/);
   assert.doesNotMatch(html, /<(input|textarea)[^>]*\sname="(?!sq-opt)/);

@@ -106,7 +106,18 @@ const phone = prettyPhone(provider.hotline);
       if (map || typeof L === 'undefined') return;
       L.Icon.Default.prototype.options.imagePath = '/vendor/leaflet/images/';
       map = L.map($('[data-sq-map]'), { scrollWheelZoom: false }).setView([16.0, 106.0], 5);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+      // Như CRM (09/12): ô OSM gửi referrer; lỗi ≥ 3 ô trước khi tải được ô nào → chuyển CARTO Voyager (dữ liệu OSM).
+      const osmAttr = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+      let tl = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: osmAttr, referrerPolicy: 'strict-origin-when-cross-origin' }).addTo(map);
+      let okTiles = 0, badTiles = 0, switched = false;
+      tl.on('tileload', () => { okTiles += 1; });
+      tl.on('tileerror', () => {
+        badTiles += 1;
+        if (!switched && okTiles === 0 && badTiles >= 3) {
+          switched = true; map.removeLayer(tl);
+          tl = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', { maxZoom: 19, subdomains: 'abcd', attribution: osmAttr + ' &middot; &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+        }
+      });
       map.on('click', (e) => setPin(e.latlng.lat, e.latlng.lng, false));
       if (pin) setPin(pin.lat, pin.lng, true);
     };

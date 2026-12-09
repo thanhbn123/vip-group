@@ -58,7 +58,7 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         // Ô chọn điểm giao (VIPG-WEB-041) lấy ảnh nền bản đồ từ OpenStreetMap.
-        "img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org",
+        "img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com",
         "font-src 'self'",
         // Khung chat (khi bật) đọc API công khai ở origin khác → thêm đúng origin đó; tắt / cùng origin → chỉ 'self'.
         CHAT_ORIGIN ? `connect-src 'self' ${CHAT_ORIGIN}` : "connect-src 'self'",
