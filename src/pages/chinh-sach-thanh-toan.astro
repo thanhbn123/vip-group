@@ -1,0 +1,40 @@
+---
+/** VIPG-WEB-042 · Chính sách thanh toán và đặt cọc (owner duyệt mức 10/12/2026). */
+import PolicyPage from '../components/PolicyPage.astro';
+import { getContent } from '../data';
+import { TERMS, legal } from '../data/vi/legal';
+
+const { company, contact } = getContent('vi');
+const n = company.name;
+const vnd = (v: number) => v.toLocaleString('vi-VN') + 'đ';
+---
+<PolicyPage title="Chính sách thanh toán và đặt cọc" kicker="Thanh toán & đặt cọc" description={`Phương thức thanh toán, quy tắc đặt cọc và thanh toán phần còn lại khi giao dịch với ${company.legalName}.`}>
+  <h2>1. Phương thức thanh toán</h2>
+  <ul>
+    <li><strong>Chuyển khoản ngân hàng</strong> vào tài khoản <strong>đứng tên {company.legalName}</strong>. Số tài khoản và mã QR hiển thị trên trang tra cứu đơn của bạn.</li>
+    <li><strong>Nội dung chuyển khoản: ghi đúng mã đơn.</strong> Ghi sai nội dung có thể làm chậm đối soát.</li>
+    <li>{n} <strong>không</strong> yêu cầu chuyển tiền vào tài khoản cá nhân. Mọi yêu cầu như vậy là giả mạo — vui lòng báo hotline <a class="text-link" href={`tel:${contact.hotline}`}>{contact.hotlineDisplay}</a>.</li>
+  </ul>
+
+  <h2>2. Đặt cọc (VIP SHOP và đặt hàng hộ)</h2>
+  <ul>
+    <li>Sau khi xác nhận báo giá, khách đặt cọc <strong>{TERMS.depositPercent}% tổng báo giá, tối thiểu {vnd(TERMS.depositMinVnd)}</strong> trong thời hạn hiệu lực báo giá ({TERMS.quoteValidHours} giờ). Quá hạn chưa cọc, báo giá hết hiệu lực và đơn không được thực hiện.</li>
+    <li>Đơn chuyển sang “đã cọc” khi kế toán đối soát nhận đủ tiền cọc (trong giờ làm việc {legal.supportHours.replace(' hằng ngày', '')}). {n} chỉ mua hàng sau khi đơn “đã cọc”.</li>
+  </ul>
+
+  <h2>3. Thanh toán phần còn lại</h2>
+  <ul>
+    <li>Số phải trả = tiền hàng + phí dịch vụ + cước (theo báo giá đã xác nhận) + chênh lệch cước thực tế khi hàng về.</li>
+    <li>Khách thanh toán phần còn lại <strong>trước khi giao hàng</strong>. Hàng về nhiều đợt thì thanh toán theo từng đợt.</li>
+    <li>Trả thừa: hoàn theo <a class="text-link" href="/chinh-sach-doi-tra/">Chính sách hoàn tiền</a>.</li>
+  </ul>
+
+  <h2>4. Dịch vụ vận chuyển</h2>
+  <p>Cước thanh toán theo phiếu xuất kho, trước khi nhận hàng tại kho hoặc trước khi {n} gửi giao nội địa.</p>
+
+  <h2>5. Hóa đơn</h2>
+  <p>{n} xuất hóa đơn điện tử theo quy định. Khách cần hóa đơn mang tên doanh nghiệp vui lòng gửi tên, mã số thuế, địa chỉ trước khi thanh toán.</p>
+
+  <h2>6. An toàn thanh toán</h2>
+  <p>Website không thu thập số thẻ hay mật khẩu ngân hàng. Thông tin thanh toán chỉ gồm số tiền, mã đơn và mã giao dịch ngân hàng dùng để đối soát.</p>
+</PolicyPage>

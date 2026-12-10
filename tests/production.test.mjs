@@ -70,7 +70,7 @@ function allFiles(dir = dist) {
 }
 const PAGES = ['/', '/gioi-thieu/', '/linh-vuc-hoat-dong/', '/cong-ty-thanh-vien/', '/tin-tuc/', '/tuyen-dung/', '/lien-he/'];
 // Trang ngoài menu nhưng vào sitemap (VIPG-WEB-023).
-const SITEMAP_EXTRA = ['/chinh-sach-bao-mat/'];
+const SITEMAP_EXTRA = ['/chinh-sach-bao-mat/', '/dieu-khoan/', '/chinh-sach-van-chuyen/', '/chinh-sach-doi-tra/', '/chinh-sach-thanh-toan/', '/giai-quyet-khieu-nai/'];
 // Trang Logistics trạng thái `ready` (VIPG-WEB-021) — cũng phải nằm trong sitemap. Trang `pending` thì không.
 const LOGISTICS_READY = ['/logistics/', '/logistics/van-chuyen-trung-quoc-bac-ninh/', '/logistics/van-chuyen-trung-quoc-viet-nam/',
   '/logistics/quy-trinh-gui-hang/', '/logistics/tra-cuu-van-don/', '/logistics/kiem-tra-hang/', '/logistics/giao-hang-noi-dia/', '/logistics/cau-hoi-thuong-gap/', '/logistics/lien-he/', '/logistics/bang-gia/',

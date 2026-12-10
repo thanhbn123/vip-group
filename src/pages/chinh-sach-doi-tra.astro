@@ -1,0 +1,47 @@
+---
+/** VIPG-WEB-042 · Chính sách đổi trả, hoàn tiền và hủy đơn (owner duyệt mức 10/12/2026). */
+import PolicyPage from '../components/PolicyPage.astro';
+import { getContent } from '../data';
+import { TERMS } from '../data/vi/legal';
+
+const { company } = getContent('vi');
+const n = company.name;
+---
+<PolicyPage title="Chính sách đổi trả, hoàn tiền và hủy đơn" kicker="Đổi trả & hoàn tiền" description={`Điều kiện hủy đơn, đổi trả và hoàn tiền với hàng đặt trước VIP SHOP và dịch vụ đặt hàng hộ của ${company.legalName}.`}>
+  <h2>1. Đặc thù hàng đặt trước</h2>
+  <p>Hàng VIP SHOP và hàng đặt hộ được <strong>mua riêng theo từng đơn</strong> từ nhà cung cấp tại Trung Quốc sau khi khách đặt cọc. Vì vậy {n} <strong>không nhận đổi trả vì lý do thay đổi ý định</strong> sau khi đã mua hàng, trừ các trường hợp tại mục 3.</p>
+
+  <h2>2. Hủy đơn</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Thời điểm</th><th scope="col">Ai hủy</th><th scope="col">Xử lý tiền</th></tr></thead>
+      <tbody>
+        <tr><td>Trước khi xác nhận báo giá</td><td>Khách hoặc {n}</td><td>Không phát sinh tiền</td></tr>
+        <tr><td>Đã xác nhận báo giá nhưng chưa cọc / báo giá hết hạn</td><td>Tự động</td><td>Không phát sinh tiền</td></tr>
+        <tr><td>Đã cọc, {n} <strong>chưa mua hàng</strong></td><td>Khách</td><td>Hoàn 100% tiền cọc</td></tr>
+        <tr><td>Đã cọc, {n} <strong>đã mua hàng</strong></td><td>Khách</td><td>Không hủy được, trừ khi nhà cung cấp đồng ý hủy; khi đó hoàn số đã trả sau khi trừ phí phát sinh thực tế có chứng từ (phí hủy, cước trả hàng)</td></tr>
+        <tr><td>Nguồn tăng giá / hết mẫu / không mua được</td><td>{n} báo giá lại</td><td>Khách chọn: chấp nhận báo giá mới, <strong>hoặc hủy và được hoàn 100% số đã trả</strong></td></tr>
+        <tr><td>{n} không thực hiện được đơn vì lý do của mình</td><td>{n}</td><td>Hoàn 100% số đã trả</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Trường hợp được đổi, trả, hoàn tiền</h2>
+  <ol>
+    <li>Giao <strong>sai mẫu, sai màu, sai kích cỡ, sai số lượng</strong> so với báo giá đã xác nhận.</li>
+    <li>Hàng <strong>lỗi, hỏng, không sử dụng được</strong> khi nhận (không do khách sử dụng sai).</li>
+    <li>Hàng <strong>thiếu</strong> so với phiếu giao.</li>
+    <li>Hàng <strong>mất hoặc hỏng trong vận chuyển</strong> — đền bù theo <a class="text-link" href="/chinh-sach-van-chuyen/">Chính sách vận chuyển</a>.</li>
+  </ol>
+  <p>Điều kiện: khách báo trong <strong>{TERMS.claimWindowHours} giờ</strong> kể từ khi nhận hàng, kèm video mở kiện và ảnh hàng; hàng còn nguyên trạng như khi nhận.</p>
+  <p>Cách xử lý ({n} đề xuất, khách chọn): đổi hàng đúng (nếu nhà cung cấp còn hàng), hoàn tiền phần hàng lỗi/thiếu, hoặc giảm giá theo thỏa thuận.</p>
+  <p>Hàng khách tự mua rồi gửi qua dịch vụ vận chuyển: {n} chịu trách nhiệm về khâu vận chuyển, không chịu trách nhiệm về chất lượng hàng do người bán khác cung cấp; {n} hỗ trợ liên hệ người bán nếu khách yêu cầu.</p>
+
+  <h2>4. Hoàn tiền</h2>
+  <ul>
+    <li>Phương thức: chuyển khoản về tài khoản khách cung cấp (đúng tên người đặt hoặc người đã chuyển tiền).</li>
+    <li>Thời hạn: trong <strong>{TERMS.refundWorkingDays} ngày làm việc</strong> kể từ khi đơn chuyển sang “chờ hoàn tiền” (hủy hợp lệ) hoặc kể từ khi hai bên thống nhất kết quả xử lý khiếu nại.</li>
+    <li>Chênh lệch cước sau đối soát (khách đã trả thừa) được hoàn trong cùng thời hạn, hoặc trừ vào đơn sau nếu khách đồng ý.</li>
+    <li>Trạng thái hoàn tiền hiển thị tại trang tra cứu đơn.</li>
+  </ul>
+</PolicyPage>

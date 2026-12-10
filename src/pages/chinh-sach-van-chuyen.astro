@@ -1,0 +1,48 @@
+---
+/** VIPG-WEB-042 · Chính sách vận chuyển, giao nhận và đền bù (owner duyệt mức 10/12/2026). */
+import PolicyPage from '../components/PolicyPage.astro';
+import { getContent } from '../data';
+import { TERMS } from '../data/vi/legal';
+import { COMPENSATION_MULTIPLIER } from '../data/vi/service-terms';
+
+const { company } = getContent('vi');
+---
+<PolicyPage title="Chính sách vận chuyển, giao nhận và đền bù" kicker="Vận chuyển & giao nhận" description={`Phạm vi, thời gian, cách tính cước, kiểm hàng và đền bù khi vận chuyển hàng Trung Quốc – Việt Nam với ${company.legalName}.`}>
+  <h2>1. Phạm vi</h2>
+  <ul>
+    <li>Tuyến Trung Quốc → Việt Nam: nhận hàng tại 5 kho Thâm Quyến, Hạ Môn, Quảng Châu, Nghĩa Ô, Bằng Tường; về kho của {company.name} tại Việt Nam.</li>
+    <li>Giao nội địa: khách nhận tại kho, hoặc {company.name} gửi qua hãng vận chuyển (khách chọn hãng khi <a class="text-link" href="/logistics/giao-hang-noi-dia/">gửi lệnh giao</a>; giá tạm tính được {company.name} xác nhận trước khi giao).</li>
+  </ul>
+
+  <h2>2. Thời gian</h2>
+  <ul>
+    <li>Kho Trung Quốc → kho Việt Nam: <strong>2 ngày</strong> kể từ khi hàng xuất kho Trung Quốc, trong điều kiện thông quan bình thường; không tính ngày lễ, thời gian kiểm hóa và sự kiện bất khả kháng.</li>
+    <li>VIP SHOP: thời gian dự kiến của từng đơn ghi trong báo giá (gồm thời gian nhà cung cấp giao tới kho Trung Quốc).</li>
+    <li>Giao nội địa: theo thời gian dự kiến của hãng đã chọn.</li>
+  </ul>
+
+  <h2>3. Cách tính cước</h2>
+  <ul>
+    <li>Đơn giá theo <a class="text-link" href="/logistics/bang-gia/">Bảng giá</a> (VNĐ/kg), bậc giá theo <strong>tổng trọng lượng tính cước của cả lô</strong>.</li>
+    <li>Trọng lượng tính cước mỗi kiện = số lớn hơn giữa cân thực và cân quy đổi (dài × rộng × cao cm ÷ 6000); tối thiểu 1 kg/kiện.</li>
+    <li>Cước chính thức theo <strong>phiếu xuất kho</strong>. Phụ phí (đóng gỗ, hàng đặc biệt…) và thuế (nếu có) được báo trước khi thu.</li>
+    <li>VIP SHOP: cước dự kiến ghi trong báo giá; khi hàng về sẽ đối soát cước thực tế — chênh lệch được thu thêm hoặc hoàn lại (xem <a class="text-link" href="/chinh-sach-thanh-toan/">Chính sách thanh toán</a>).</li>
+  </ul>
+
+  <h2>4. Hàng không nhận vận chuyển</h2>
+  <p>Hàng cấm nhập khẩu, hàng cấm lưu thông, vũ khí, chất cháy nổ, ma túy, động vật sống, hàng giả, hàng vi phạm sở hữu trí tuệ, và hàng cần giấy phép mà khách không cung cấp được chứng từ. Với hàng đặc biệt (pin, chất lỏng, mỹ phẩm, thực phẩm…), vui lòng hỏi trước khi gửi — xem thêm <a class="text-link" href="/logistics/kiem-tra-hang/">Kiểm tra hàng</a>.</p>
+
+  <h2>5. Giao nhận và kiểm hàng</h2>
+  <ul>
+    <li>Khi nhận, khách kiểm tra số kiện, tình trạng bao bì, tem niêm phong. Khách nên quay video mở kiện liên tục để làm căn cứ khiếu nại.</li>
+    <li>Phát hiện thiếu kiện, móp méo, rách bao bì: ghi chú với người giao/nhân viên kho và báo {company.name} trong <strong>{TERMS.claimWindowHours} giờ</strong> kể từ khi nhận.</li>
+    <li>Hàng đến kho Việt Nam quá {TERMS.storageFreeDays} ngày mà khách không nhận hoặc không thanh toán: {company.name} thông báo cho khách và có thể thu phí lưu kho theo mức thông báo trước.</li>
+  </ul>
+
+  <h2>6. Đền bù</h2>
+  <ul>
+    <li><strong>Mất hàng, hỏng hàng do lỗi vận chuyển của {company.name}: đền bù gấp {COMPENSATION_MULTIPLIER} lần tiền cước của kiện bị ảnh hưởng và hoàn lại tiền cước kiện đó.</strong></li>
+    <li>Không áp dụng đền bù khi: hàng bị cơ quan nhà nước tạm giữ/tịch thu do hàng hoặc chứng từ của khách không hợp lệ; hư hỏng do bản chất hàng (hàng dễ vỡ không đóng gói gia cố theo khuyến nghị, hàng tươi sống…); sự kiện bất khả kháng; khách không báo trong thời hạn tại mục 5.</li>
+    <li>Thời hạn chi trả: trong {TERMS.compensationPayWorkingDays} ngày làm việc kể từ khi hai bên thống nhất kết quả xác minh.</li>
+  </ul>
+</PolicyPage>

@@ -1,0 +1,41 @@
+---
+/** VIPG-WEB-042 · Khung chung cho các trang chính sách (TMĐT). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import { POLICIES, POLICY_UPDATED } from '../data/vi/legal';
+import { getContent } from '../data';
+
+interface Props { title: string; kicker: string; description: string; updated?: string }
+const { title, kicker, description, updated = POLICY_UPDATED } = Astro.props;
+const { company } = getContent('vi');
+const here = Astro.url.pathname;
+---
+<BaseLayout title={title} description={description}>
+  <PageHero kicker={kicker} title={title} lead={`Cập nhật ngày ${updated}. Áp dụng cho giao dịch với ${company.legalName} qua website www.vipgroup.com.vn (gồm VIP SHOP tại /shop), cổng khách hàng, ứng dụng và Zalo Mini App của VIP GROUP.`} />
+  <section class="section">
+    <div class="container policy-wrap">
+      <article class="prose policy" data-owner-policy><slot /></article>
+      <nav class="policy-nav" aria-label="Các chính sách">
+        <p class="policy-nav-title">Chính sách</p>
+        <ul>
+          {POLICIES.map((p) => <li><a href={p.href} aria-current={p.href === here ? 'page' : undefined}>{p.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .policy-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; align-items: start; }
+  .policy :global(h2) { font-size: 24px; margin-top: 36px; }
+  .policy :global(ul), .policy :global(ol) { padding-left: 20px; }
+  .policy :global(table) { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; }
+  .policy :global(th), .policy :global(td) { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .policy :global(th) { background: var(--bg-alt); }
+  .policy :global(.table-scroll) { overflow-x: auto; }
+  .policy-nav { position: sticky; top: calc(var(--header-h) + 24px); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px; }
+  .policy-nav-title { font-weight: 700; margin-bottom: 8px; }
+  .policy-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+  .policy-nav a { color: var(--text-2); }
+  .policy-nav a:hover, .policy-nav a[aria-current='page'] { color: var(--brand-ink); font-weight: 600; }
+  @media (max-width: 900px) { .policy-wrap { grid-template-columns: 1fr; } .policy-nav { position: static; } }
+</style>

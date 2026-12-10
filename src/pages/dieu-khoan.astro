@@ -1,0 +1,66 @@
+---
+/** VIPG-WEB-042 · Điều khoản và điều kiện giao dịch chung (owner duyệt mức 10/12/2026). */
+import PolicyPage from '../components/PolicyPage.astro';
+import { getContent } from '../data';
+import { legal, TERMS } from '../data/vi/legal';
+
+const { company, contact } = getContent('vi');
+const rep = company.legalRepresentative;
+---
+<PolicyPage title="Điều khoản và điều kiện giao dịch chung" kicker="Điều khoản giao dịch" description={`Điều khoản và điều kiện giao dịch chung khi mua hàng VIP SHOP, đặt hàng hộ và sử dụng dịch vụ vận chuyển Trung Quốc – Việt Nam của ${company.legalName}.`}>
+  <h2>1. Thông tin người bán / người cung cấp dịch vụ</h2>
+  <ul>
+    <li>{company.legalName} ({company.englishName}) — mã số doanh nghiệp {company.taxId}, đăng ký lần đầu ngày {legal.registrationDate}{legal.registrationIssuer && <> tại {legal.registrationIssuer}</>}.</li>
+    <li>Địa chỉ trụ sở: {contact.address}.</li>
+    <li>Hotline/Zalo: <a class="text-link" href={`tel:${contact.hotline}`}>{contact.hotlineDisplay}</a> · Email: <a class="text-link" href={`mailto:${contact.email}`}>{contact.email}</a>.</li>
+    {rep && <li>Người đại diện theo pháp luật: {rep.name} — {rep.title}.</li>}
+  </ul>
+  <p>{company.name} là bên <strong>trực tiếp bán hàng và cung cấp dịch vụ</strong> trên website, cổng khách hàng, ứng dụng và Zalo Mini App của mình. Chúng tôi không cho bên thứ ba đăng bán trên các kênh này.</p>
+
+  <h2>2. Hàng hóa và dịch vụ</h2>
+  <ol>
+    <li><strong>Vận chuyển Trung Quốc – Việt Nam</strong>: nhận hàng tại các kho Thâm Quyến, Hạ Môn, Quảng Châu, Nghĩa Ô, Bằng Tường; vận chuyển về kho Việt Nam; giao nội địa theo yêu cầu.</li>
+    <li><strong>Đặt hàng hộ</strong> trên 1688, Taobao, Pinduoduo… theo đường link khách gửi.</li>
+    <li><strong>VIP SHOP — hàng đặt trước</strong>: {company.name} chọn mẫu, Việt hóa thông tin, báo giá trọn gói; sau khi khách đặt cọc, {company.name} mua hàng từ nhà cung cấp tại Trung Quốc và giao cho khách. Đây là hàng nhập khẩu; hình ảnh và thông số được dịch, biên tập từ thông tin của nhà cung cấp — chi tiết từng mẫu ghi tại trang sản phẩm.</li>
+  </ol>
+
+  <h2>3. Giá</h2>
+  <ul>
+    <li>Cước vận chuyển: theo <a class="text-link" href="/logistics/bang-gia/">Bảng giá</a> công bố tại thời điểm xuất kho. Phụ phí và thuế (nếu có) được thông báo trước khi báo giá chính thức.</li>
+    <li>Phí đặt hàng hộ: 1–3% giá trị tiền hàng theo bậc công bố; đơn đầu tiên miễn phí.</li>
+    <li>VIP SHOP: giá hiển thị bằng VNĐ cho từng mẫu/phân loại. <strong>Giá chỉ ràng buộc khi khách xác nhận báo giá</strong> (gồm tiền hàng, phí dịch vụ, cước dự kiến). Báo giá có hiệu lực {TERMS.quoteValidHours} giờ.</li>
+  </ul>
+
+  <h2>4. Quy trình giao dịch</h2>
+  <p><strong>VIP SHOP:</strong> gửi yêu cầu đặt → {company.name} kiểm nguồn hàng → gửi báo giá → khách xác nhận → khách chuyển cọc → {company.name} mua hàng → hàng về kho Việt Nam (có thể nhiều đợt) → đối soát cước thực tế → khách thanh toán phần còn lại → giao hàng.</p>
+  <p><strong>Vận chuyển / đặt hàng hộ:</strong> khách gửi hàng hoặc link → {company.name} xác nhận → nhận hàng tại kho Trung Quốc → về kho Việt Nam → phiếu xuất kho ghi cước chính thức → khách thanh toán → giao hàng hoặc khách nhận tại kho.</p>
+  <p>Khách tra cứu trạng thái đơn bằng đường link tra cứu riêng của đơn hoặc trong tài khoản VIP ID.</p>
+
+  <h2>5. Thời điểm hình thành hợp đồng</h2>
+  <p>Hợp đồng được xác lập khi khách <strong>xác nhận báo giá</strong> (VIP SHOP, đặt hàng hộ) hoặc khi {company.name} <strong>xác nhận nhận hàng vào kho</strong> (vận chuyển). Thông tin hiển thị trước thời điểm đó là lời mời giao kết hợp đồng.</p>
+
+  <h2>6. Quyền và nghĩa vụ của khách hàng</h2>
+  <ul>
+    <li>Cung cấp thông tin chính xác (tên, số điện thoại, địa chỉ nhận); kiểm tra kỹ báo giá trước khi xác nhận.</li>
+    <li>Thanh toán đúng hạn; ghi đúng nội dung chuyển khoản (mã đơn).</li>
+    <li>Không gửi hàng cấm, hàng hạn chế lưu thông, hàng giả, hàng vi phạm sở hữu trí tuệ; chịu trách nhiệm về tính hợp pháp của hàng tự gửi.</li>
+    <li>Được tra cứu đơn, khiếu nại, yêu cầu hoàn tiền theo các chính sách liên quan.</li>
+  </ul>
+
+  <h2>7. Quyền và nghĩa vụ của {company.name}</h2>
+  <ul>
+    <li>Cung cấp thông tin trung thực về hàng hóa, giá, phí; thông báo ngay khi nguồn tăng giá, hết mẫu hoặc chậm hàng.</li>
+    <li>Từ chối nhận/vận chuyển hàng vi phạm pháp luật hoặc không đủ chứng từ nhập khẩu.</li>
+    <li>Bồi thường, hoàn tiền theo các chính sách đã công bố.</li>
+    <li>Bảo vệ dữ liệu cá nhân theo <a class="text-link" href="/chinh-sach-bao-mat/">Chính sách bảo mật</a>.</li>
+  </ul>
+
+  <h2>8. Các chính sách là bộ phận của điều khoản này</h2>
+  <p><a class="text-link" href="/chinh-sach-van-chuyen/">Vận chuyển & giao nhận</a> · <a class="text-link" href="/chinh-sach-doi-tra/">Đổi trả, hoàn tiền & hủy đơn</a> · <a class="text-link" href="/chinh-sach-thanh-toan/">Thanh toán & đặt cọc</a> · <a class="text-link" href="/giai-quyet-khieu-nai/">Giải quyết khiếu nại</a> · <a class="text-link" href="/chinh-sach-bao-mat/">Chính sách bảo mật</a>.</p>
+
+  <h2>9. Giải quyết tranh chấp và luật áp dụng</h2>
+  <p>Các bên ưu tiên thương lượng theo <a class="text-link" href="/giai-quyet-khieu-nai/">Quy trình giải quyết khiếu nại</a>. Không thương lượng được, một bên có thể yêu cầu hòa giải hoặc khởi kiện tại Tòa án có thẩm quyền. Pháp luật áp dụng là pháp luật Việt Nam, gồm Luật Bảo vệ quyền lợi người tiêu dùng và Luật Thương mại điện tử.</p>
+
+  <h2>10. Sửa đổi</h2>
+  <p>{company.name} có thể cập nhật điều khoản và ghi ngày cập nhật tại trang này. Đơn đã xác nhận báo giá áp dụng điều khoản tại thời điểm xác nhận.</p>
+</PolicyPage>
