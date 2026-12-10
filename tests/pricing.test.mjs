@@ -112,7 +112,8 @@ test('không ảnh hưởng nội dung trang chủ đang chạy: title, H1, các
   // Thay đổi có chủ đích khác: link "Chính sách bảo mật" ở chân trang (VIPG-WEB-023); thanh tài khoản khách (owner 07/11/2026).
   // Thay đổi có chủ đích ngoài bảng giá: link "Chính sách bảo mật" chân trang (023); mục menu/chân trang "Logistics"
   // và link "Dịch vụ vận chuyển Trung Quốc – Việt Nam →" trên thẻ lĩnh vực (021).
-  const strip = (h) => text(h.replace(/<nav class="account-bar[\s\S]*?<\/nav>/, '').replace(/<section class="section price-section"[\s\S]*?<\/section>/, '').replace(/<section class="section" aria-labelledby="members-title"[\s\S]*?<\/section>/, '')
+  // VIPG-WEB-042 (owner 10/12/2026): chân trang thêm ngày đăng ký, người đại diện, cột "Chính sách" (thông báo TMĐT) — kiểm ở tests/legal.test.mjs.
+  const strip = (h) => text(h.replace(/<nav aria-label="Chính sách"[\s\S]*?<\/nav>/, '').replace(/ — đăng ký lần đầu ngày [^<]*/, '').replace(/<p class="legal"[^>]*>(?:Người đại diện|Người chịu trách nhiệm)[^<]*<\/p>/g, '').replace(/<nav class="account-bar[\s\S]*?<\/nav>/, '').replace(/<section class="section price-section"[\s\S]*?<\/section>/, '').replace(/<section class="section" aria-labelledby="members-title"[\s\S]*?<\/section>/, '')
     // VIPG-WEB-034: khối ví dụ tính cước mới; nút banner đổi thành Báo giá vận chuyển / Xem bảng giá / Khám phá hệ sinh thái
     // (nút "Liên hệ hợp tác" ở banner bỏ, CtaBand cuối trang vẫn giữ) — các nút banner được kiểm ở tests/home-logistics.test.mjs.
     .replace(/<section class="section ex-section"[\s\S]*?<\/section>/, '').replace(/<section class="section commit-band"[\s\S]*?<\/section>/, '').replace(/<div class="hero-actions"[\s\S]*?<\/div>/, '')

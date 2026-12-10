@@ -700,9 +700,54 @@ export function fxTiers(raw) {
   return out;
 }
 
+// VIPG-WEB-042 · VIP SHOP tại www.vipgroup.com.vn/shop (owner chốt 10/12/2026, phục vụ thông báo nền tảng TMĐT một tên miền).
+// Chuyển NGUYÊN đường dẫn (giữ tiền tố /shop) sang máy chủ VIP SHOP (BASE_PATH=/shop). Biến môi trường (Cloudflare Pages, KHÔNG vào git):
+//   SHOP_ORIGIN        (tuỳ chọn) ghi đè gốc máy chủ VIP SHOP; mặc định SHOP_ORIGIN_DEFAULT (không phải bí mật). Đặt 'off' → /shop trả 404 tĩnh.
+//   SHOP_PROXY_SECRET  (tuỳ chọn) gửi kèm header X-Shop-Proxy-Secret. Máy gốc đã chỉ nhận IP Cloudflare (khối Caddy).
+export const SHOP_ORIGIN_DEFAULT = 'https://shop-origin.vipgroup.com.vn';
+const SHOP_HOP_HEADERS = ['connection', 'keep-alive', 'proxy-connection', 'transfer-encoding', 'upgrade', 'te', 'trailer', 'host', 'x-shop-proxy-secret'];
+
+export function isShopPath(pathname) {
+  return pathname === '/shop' || pathname.startsWith('/shop/');
+}
+
+export async function handleShop(request, env, fetchImpl = fetch) {
+  const url = new URL(request.url);
+  const originRaw = typeof env.SHOP_ORIGIN === 'string' && env.SHOP_ORIGIN.trim() ? env.SHOP_ORIGIN.trim() : SHOP_ORIGIN_DEFAULT;
+  if (originRaw === 'off') return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
+  let origin;
+  try { origin = new URL(originRaw); } catch { return new Response('Bad gateway', { status: 502 }); }
+  if (origin.protocol !== 'https:' && origin.hostname !== 'localhost' && origin.hostname !== '127.0.0.1') return new Response('Bad gateway', { status: 502 });
+  // /shop → /shop/ (VIP SHOP phục vụ dưới thư mục con).
+  if (url.pathname === '/shop') return Response.redirect(`${url.origin}/shop/${url.search}`, 301);
+  const target = new URL(url.pathname + url.search, origin.origin);
+  const headers = new Headers();
+  for (const [k, v] of request.headers) if (!SHOP_HOP_HEADERS.includes(k.toLowerCase())) headers.set(k, v);
+  headers.set('X-Forwarded-Host', url.host);
+  headers.set('X-Forwarded-Proto', url.protocol.replace(':', ''));
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) headers.set('X-Forwarded-For', ip);
+  if (env.SHOP_PROXY_SECRET) headers.set('X-Shop-Proxy-Secret', env.SHOP_PROXY_SECRET);
+  const hasBody = !['GET', 'HEAD'].includes(request.method);
+  let res;
+  try {
+    res = await fetchImpl(target.toString(), { method: request.method, headers, body: hasBody ? request.body : undefined, redirect: 'manual', signal: AbortSignal.timeout(30000) });
+  } catch {
+    return new Response('VIP SHOP tạm thời không truy cập được. Vui lòng thử lại hoặc gọi 0961 102 655.', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+  const out = new Headers(res.headers);
+  // Chuyển hướng tuyệt đối về origin nội bộ → đổi lại thành www.
+  const loc = out.get('Location');
+  if (loc) {
+    try { const l = new URL(loc, target); if (l.origin === origin.origin) out.set('Location', url.origin + l.pathname + l.search + l.hash); } catch { /* giữ nguyên */ }
+  }
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: out });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
+    if (isShopPath(pathname)) return handleShop(request, env);
     if (pathname === '/api/lead') return handleLead(request, env, ctx);
     if (pathname === '/api/quote/price-list' || pathname === '/api/quote') return handleQuote(request, env);
     if (pathname === '/api/goods/rules' || pathname === '/api/goods/check') return handleGoods(request, env);

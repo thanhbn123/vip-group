@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { t } from '../i18n/ui';
 import { sitemapPaths } from '../lib/logistics';
 import { DEMO } from '../lib/mode';
+import { POLICIES } from '../data/vi/legal';
 
 /**
  * Sitemap = menu chính + các trang Logistics trạng thái `ready` (VIPG-WEB-021).
@@ -9,7 +10,7 @@ import { DEMO } from '../lib/mode';
  */
 export const GET: APIRoute = ({ site }) => {
   // Trang pháp lý ngoài menu chính + trang Logistics `ready`. Bản DEMO: sitemap rỗng (mọi trang noindex).
-  const extra = ['/chinh-sach-bao-mat/'];
+  const extra = POLICIES.map((p) => p.href);
   const paths = [...new Set([...t('vi').nav.map((item) => item.href), ...extra, ...sitemapPaths()])];
   const urls = DEMO ? [] : paths.map((href) => new URL(href, site).href);
   const body = `<?xml version="1.0" encoding="UTF-8"?>
