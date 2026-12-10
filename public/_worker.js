@@ -702,8 +702,9 @@ export function fxTiers(raw) {
 
 // VIPG-WEB-042 · VIP SHOP tại www.vipgroup.com.vn/shop (owner chốt 10/12/2026, phục vụ thông báo nền tảng TMĐT một tên miền).
 // Chuyển NGUYÊN đường dẫn (giữ tiền tố /shop) sang máy chủ VIP SHOP (BASE_PATH=/shop). Biến môi trường (Cloudflare Pages, KHÔNG vào git):
-//   SHOP_ORIGIN        gốc máy chủ VIP SHOP, vd https://shop-origin.vipgroup.com.vn — thiếu → /shop trả 404 (trang tĩnh), không lộ gì.
-//   SHOP_PROXY_SECRET  (khuyến nghị) gửi kèm header X-Shop-Proxy-Secret để máy chủ chỉ nhận request đi qua www.
+//   SHOP_ORIGIN        (tuỳ chọn) ghi đè gốc máy chủ VIP SHOP; mặc định SHOP_ORIGIN_DEFAULT (không phải bí mật). Đặt 'off' → /shop trả 404 tĩnh.
+//   SHOP_PROXY_SECRET  (tuỳ chọn) gửi kèm header X-Shop-Proxy-Secret. Máy gốc đã chỉ nhận IP Cloudflare (khối Caddy).
+export const SHOP_ORIGIN_DEFAULT = 'https://shop-origin.vipgroup.com.vn';
 const SHOP_HOP_HEADERS = ['connection', 'keep-alive', 'proxy-connection', 'transfer-encoding', 'upgrade', 'te', 'trailer', 'host', 'x-shop-proxy-secret'];
 
 export function isShopPath(pathname) {
@@ -712,8 +713,8 @@ export function isShopPath(pathname) {
 
 export async function handleShop(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
-  const originRaw = typeof env.SHOP_ORIGIN === 'string' ? env.SHOP_ORIGIN.trim() : '';
-  if (!originRaw) return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
+  const originRaw = typeof env.SHOP_ORIGIN === 'string' && env.SHOP_ORIGIN.trim() ? env.SHOP_ORIGIN.trim() : SHOP_ORIGIN_DEFAULT;
+  if (originRaw === 'off') return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
   let origin;
   try { origin = new URL(originRaw); } catch { return new Response('Bad gateway', { status: 502 }); }
   if (origin.protocol !== 'https:' && origin.hostname !== 'localhost' && origin.hostname !== '127.0.0.1') return new Response('Bad gateway', { status: 502 });

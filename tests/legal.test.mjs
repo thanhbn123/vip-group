@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import worker, { handleShop, isShopPath } from '../public/_worker.js';
+import worker, { handleShop, isShopPath, SHOP_ORIGIN_DEFAULT } from '../public/_worker.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -71,9 +71,9 @@ test('isShopPath', () => {
   for (const p of ['/shopping/', '/', '/api/shop', '/logistics/']) assert.ok(!isShopPath(p), p);
 });
 
-test('/shop chưa cấu hình SHOP_ORIGIN → giao cho trang tĩnh (404), không gọi ra ngoài', async () => {
+test('SHOP_ORIGIN=off → giao cho trang tĩnh (404), không gọi ra ngoài', async () => {
   let assets = 0, outbound = 0;
-  const env = { ASSETS: { fetch: async () => { assets++; return new Response('nf', { status: 404 }); } } };
+  const env = { SHOP_ORIGIN: 'off', ASSETS: { fetch: async () => { assets++; return new Response('nf', { status: 404 }); } } };
   const r = await handleShop(req('/shop/'), env, async () => { outbound++; return new Response(''); });
   assert.equal(r.status, 404); assert.equal(assets, 1); assert.equal(outbound, 0);
 });
@@ -124,9 +124,16 @@ test('origin lỗi mạng → 502 có hướng dẫn, không lộ chi tiết', a
   assert.match(t, /0961 102 655/); assert.doesNotMatch(t, /ECONNREFUSED|10\.0\.0\.1/);
 });
 
+test('không đặt SHOP_ORIGIN → dùng gốc mặc định shop-origin.vipgroup.com.vn', async () => {
+  let seen;
+  await handleShop(req('/shop/sp/1'), {}, async (url) => { seen = url; return new Response('ok'); });
+  assert.equal(SHOP_ORIGIN_DEFAULT, 'https://shop-origin.vipgroup.com.vn');
+  assert.equal(seen, 'https://shop-origin.vipgroup.com.vn/shop/sp/1');
+});
+
 test('worker.fetch định tuyến /shop/ trước các nhánh khác', async () => {
   let assets = 0;
-  const env = { ASSETS: { fetch: async () => { assets++; return new Response('', { status: 404 }); } } };
+  const env = { SHOP_ORIGIN: 'off', ASSETS: { fetch: async () => { assets++; return new Response('', { status: 404 }); } } };
   const r = await worker.fetch(req('/shop/'), env, {});
   assert.equal(r.status, 404); assert.equal(assets, 1);
 });
