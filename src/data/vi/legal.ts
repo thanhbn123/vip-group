@@ -4,17 +4,17 @@
  * Trường `null` = owner chưa cung cấp → trang/footer KHÔNG hiện dòng đó (không in chữ giữ chỗ).
  * `npm test` (tests/legal.test.mjs) liệt kê trường còn thiếu; KHÔNG nộp hồ sơ khi còn thiếu.
  */
-export const POLICY_UPDATED = '10/12/2026';
+export const POLICY_UPDATED = '11/12/2026';
 
 export const legal = {
   /** Ngày cấp lần đầu Giấy CN ĐKDN (= ngày thành lập trong company.ts). */
   registrationDate: '21/10/2026',
-  /** Nơi cấp Giấy CN ĐKDN — owner chưa cung cấp. */
-  registrationIssuer: null as string | null,
-  /** Người chịu trách nhiệm quản lý website — owner chưa cung cấp. */
-  webManager: null as { name: string; title: string } | null,
-  /** Người phụ trách giải quyết khiếu nại — owner chưa cung cấp. */
-  complaintOfficer: null as { name: string; title: string } | null,
+  /** Nơi cấp Giấy CN ĐKDN (theo giấy ĐKDN, owner gửi 11/12/2026). */
+  registrationIssuer: 'Phòng Đăng ký kinh doanh – Sở Tài chính tỉnh Lạng Sơn' as string | null,
+  /** Người chịu trách nhiệm quản lý website (owner xác nhận 11/12/2026). */
+  webManager: { name: 'Dương Văn Thành', title: 'Giám đốc' } as { name: string; title: string } | null,
+  /** Người phụ trách giải quyết khiếu nại (owner xác nhận 11/12/2026). */
+  complaintOfficer: { name: 'Dương Văn Thành', title: 'Giám đốc' } as { name: string; title: string } | null,
   /** Giờ hỗ trợ (owner duyệt 10/12/2026). */
   supportHours: '8h–21h hằng ngày',
 };
@@ -29,7 +29,7 @@ export const POLICIES = [
   { href: '/chinh-sach-bao-mat/', label: 'Chính sách bảo mật' },
 ] as const;
 
-/** Mức owner duyệt 10/12/2026 — đồng bộ với cấu hình VIP SHOP (deposit_rule, quote_valid_hours). */
+/** Mức owner duyệt 10/12/2026 (dịch vụ đặt hàng hộ). VIP SHOP có mức riêng ở SHOP_TERMS. */
 export const TERMS = {
   depositPercent: 50,
   depositMinVnd: 100_000,
@@ -42,4 +42,10 @@ export const TERMS = {
   complaintReplyWorkingDays: 3,
   complaintReplyMaxWorkingDays: 7,
   recordRetentionYears: 10,
+};
+
+/** VIP SHOP — owner chốt 11/12/2026, đồng bộ với cấu hình production VIP SHOP (deposit_rule, quote_valid_hours, return_policy). */
+export const SHOP_TERMS = {
+  depositPercent: 100,
+  quoteValidHours: 24,
 };
