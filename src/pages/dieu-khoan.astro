@@ -2,7 +2,7 @@
 /** VIPG-WEB-042 · Điều khoản và điều kiện giao dịch chung (owner duyệt mức 10/12/2026). */
 import PolicyPage from '../components/PolicyPage.astro';
 import { getContent } from '../data';
-import { legal, TERMS } from '../data/vi/legal';
+import { legal, SHOP_TERMS, TERMS } from '../data/vi/legal';
 
 const { company, contact } = getContent('vi');
 const rep = company.legalRepresentative;
@@ -28,7 +28,7 @@ const rep = company.legalRepresentative;
   <ul>
     <li>Cước vận chuyển: theo <a class="text-link" href="/logistics/bang-gia/">Bảng giá</a> công bố tại thời điểm xuất kho. Phụ phí và thuế (nếu có) được thông báo trước khi báo giá chính thức.</li>
     <li>Phí đặt hàng hộ: 1–3% giá trị tiền hàng theo bậc công bố; đơn đầu tiên miễn phí.</li>
-    <li>VIP SHOP: giá hiển thị bằng VNĐ cho từng mẫu/phân loại. <strong>Giá chỉ ràng buộc khi khách xác nhận báo giá</strong> (gồm tiền hàng, phí dịch vụ, cước dự kiến). Báo giá có hiệu lực {TERMS.quoteValidHours} giờ.</li>
+    <li>VIP SHOP: giá hiển thị bằng VNĐ cho từng mẫu/phân loại. <strong>Giá chỉ ràng buộc khi khách xác nhận báo giá</strong> (gồm tiền hàng, phí dịch vụ, cước dự kiến). Báo giá có hiệu lực {SHOP_TERMS.quoteValidHours} giờ.</li>
   </ul>
 
   <h2>4. Quy trình giao dịch</h2>
