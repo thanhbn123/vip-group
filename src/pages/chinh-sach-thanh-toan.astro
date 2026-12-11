@@ -2,7 +2,7 @@
 /** VIPG-WEB-042 · Chính sách thanh toán và đặt cọc (owner duyệt mức 10/12/2026). */
 import PolicyPage from '../components/PolicyPage.astro';
 import { getContent } from '../data';
-import { TERMS, legal } from '../data/vi/legal';
+import { SHOP_TERMS, TERMS, legal } from '../data/vi/legal';
 
 const { company, contact } = getContent('vi');
 const n = company.name;
@@ -16,9 +16,11 @@ const vnd = (v: number) => v.toLocaleString('vi-VN') + 'đ';
     <li>{n} <strong>không</strong> yêu cầu chuyển tiền vào tài khoản cá nhân. Mọi yêu cầu như vậy là giả mạo — vui lòng báo hotline <a class="text-link" href={`tel:${contact.hotline}`}>{contact.hotlineDisplay}</a>.</li>
   </ul>
 
-  <h2>2. Đặt cọc (VIP SHOP và đặt hàng hộ)</h2>
+  <h2>2. Đặt cọc</h2>
   <ul>
-    <li>Sau khi xác nhận báo giá, khách đặt cọc <strong>{TERMS.depositPercent}% tổng báo giá, tối thiểu {vnd(TERMS.depositMinVnd)}</strong> trong thời hạn hiệu lực báo giá ({TERMS.quoteValidHours} giờ). Quá hạn chưa cọc, báo giá hết hiệu lực và đơn không được thực hiện.</li>
+    <li><strong>VIP SHOP:</strong> sau khi xác nhận báo giá, khách thanh toán trước <strong>{SHOP_TERMS.depositPercent}% tổng báo giá</strong> trong thời hạn hiệu lực báo giá ({SHOP_TERMS.quoteValidHours} giờ).</li>
+    <li><strong>Dịch vụ đặt hàng hộ:</strong> sau khi xác nhận báo giá, khách đặt cọc <strong>{TERMS.depositPercent}% tổng báo giá, tối thiểu {vnd(TERMS.depositMinVnd)}</strong> trong thời hạn hiệu lực báo giá ({TERMS.quoteValidHours} giờ).</li>
+    <li>Quá hạn chưa cọc, báo giá hết hiệu lực và đơn không được thực hiện.</li>
     <li>Đơn chuyển sang “đã cọc” khi kế toán đối soát nhận đủ tiền cọc (trong giờ làm việc {legal.supportHours.replace(' hằng ngày', '')}). {n} chỉ mua hàng sau khi đơn “đã cọc”.</li>
   </ul>
 
