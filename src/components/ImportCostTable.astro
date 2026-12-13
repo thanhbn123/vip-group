@@ -1,0 +1,79 @@
+---
+/**
+ * VIPG-WEB-044 · Bảng chi phí nhập khẩu chính ngạch Trung – Việt (owner 14/12/2026). Dữ liệu: src/data/vi/chinh-ngach.ts.
+ * Bảng <table> có ngữ nghĩa, 2 cột, không cuộn ngang trên điện thoại. data-owner-terms: khối có nguồn owner.
+ */
+import { chinhNgach } from '../data/vi/chinh-ngach';
+interface Props {
+  /** Link tới bảng giá vận chuyển thường (cho lô dưới 100 kg). */
+  shippingHref?: string | null;
+  quoteHref?: string | null;
+}
+const { shippingHref = '#bang-gia', quoteHref = null } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('vi-VN');
+const updated = chinhNgach.updated.split('-').reverse().join('/');
+const gap = (s?: string) => (s && !/^[.,;:]/.test(s) ? ' ' : '');
+---
+<section class="section" id="chinh-ngach" aria-labelledby="cn-title" data-owner-terms>
+  <div class="container">
+    <span class="kicker">Nhập khẩu chính ngạch</span>
+    <h2 id="cn-title">{chinhNgach.title}</h2>
+    <div class="cn-grid">
+      <div class="card cn-card">
+        <table class="cn-table">
+          <caption class="visually-hidden">Thuế, phí dịch vụ và phí tờ khai khi nhập khẩu chính ngạch</caption>
+          <thead><tr><th scope="col">Khoản</th><th scope="col">Mức phí</th></tr></thead>
+          <tbody>
+            {chinhNgach.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td>{r.lines.map((l) => (
+                  <p>{l.before}{l.before && l.strong ? ' ' : ''}{l.strong && <strong>{l.strong}</strong>}{gap(l.after)}{l.after}</p>
+                ))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="card cn-card">
+        <table class="cn-table">
+          <caption class="visually-hidden">{chinhNgach.freightTitle}</caption>
+          <thead><tr><th scope="col" colspan="2">{chinhNgach.freightTitle}</th></tr></thead>
+          <tbody>
+            {chinhNgach.freight.map((f) => (
+              <tr>
+                <th scope="row">{f.label}</th>
+                <td class="num">{f.price !== null
+                  ? <><strong class="p">{fmt(f.price)}</strong><span class="u">đ/kg</span></>
+                  : shippingHref ? <a class="text-link" href={shippingHref}>{f.note}</a> : f.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="cn-note">{chinhNgach.note}</p>
+    <p class="cn-updated">Áp dụng từ: <time datetime={chinhNgach.updated}>{updated}</time></p>
+    {quoteHref && <p><a class="btn btn-primary" href={quoteHref}>Gửi yêu cầu báo giá chính ngạch</a></p>}
+  </div>
+</section>
+
+<style>
+  .cn-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; margin-top: 8px; }
+  @media (max-width: 900px) { .cn-grid { grid-template-columns: 1fr; } }
+  .cn-card { padding: 0; overflow: hidden; }
+  .cn-table { width: 100%; border-collapse: collapse; }
+  .cn-table th, .cn-table td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .cn-table thead th { background: var(--brand); color: var(--on-brand); font-size: 14px; }
+  .cn-table tbody th { font-weight: 700; width: 38%; }
+  .cn-table td p { margin: 0 0 4px; }
+  .cn-table td p:last-child { margin-bottom: 0; }
+  .cn-table td strong { color: var(--brand-ink); }
+  .cn-table .num { text-align: right; white-space: nowrap; }
+  .cn-table .num a { white-space: normal; }
+  .p { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .u { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+  .cn-note { margin: 20px 0 4px; padding: 14px 18px; border-radius: var(--radius); background: var(--bg-alt); color: var(--text-2); }
+  .cn-updated { color: var(--muted); font-size: 14px; }
+  @media (max-width: 480px) { .cn-table th, .cn-table td { padding-left: 14px; padding-right: 14px; } .p { font-size: 19px; } }
+</style>
