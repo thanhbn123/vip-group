@@ -4,7 +4,7 @@
  * Mặc định TỪ CHỐI mọi loại; chỉ chuyển "granted" khi khách bấm Đồng ý. Lựa chọn lưu 12 tháng.
  * File .js thuần để test bằng node --test.
  */
-export const CONSENT_KEY = 'vipg_consent_v1';
+export const CONSENT_STORE = 'vipg_consent_v1';
 export const CONSENT_MAX_AGE_MS = 365 * 24 * 3600 * 1000;
 const TYPES = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage'];
 
@@ -30,9 +30,9 @@ export function parseConsent(raw, now) {
 export const serializeConsent = (choice, now) => JSON.stringify({ v: 1, choice, at: new Date(now).toISOString() });
 
 export function readConsent() {
-  try { return parseConsent(localStorage.getItem(CONSENT_KEY), Date.now()); } catch { return null; }
+  try { return parseConsent(localStorage.getItem(CONSENT_STORE), Date.now()); } catch { return null; }
 }
 /** @param {'granted' | 'denied'} choice */
 export function saveConsent(choice) {
-  try { localStorage.setItem(CONSENT_KEY, serializeConsent(choice, Date.now())); } catch { /* chế độ riêng tư: chỉ áp dụng cho trang này */ }
+  try { localStorage.setItem(CONSENT_STORE, serializeConsent(choice, Date.now())); } catch { /* chế độ riêng tư: chỉ áp dụng cho trang này */ }
 }

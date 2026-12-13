@@ -4,7 +4,7 @@
  * Khách vào landing có ?utm_… rồi bấm sang trang khác điền form → form vẫn gửi đúng nguồn về CRM.
  * Chỉ lưu sessionStorage (mất khi đóng tab), KHÔNG chứa dữ liệu cá nhân. File .js thuần để test bằng node --test.
  */
-export const ATTR_KEY = 'vipg_attr_v1';
+export const ATTR_STORE = 'vipg_attr_v1';
 const UTM = /** @type {const} */ (['source', 'medium', 'campaign', 'term', 'content']);
 /** @param {unknown} v @param {number} n */
 const cut = (v, n) => String(v ?? '').trim().slice(0, n);
@@ -54,8 +54,8 @@ export function leadUtm(a) {
 /** Đọc + cập nhật nguồn của phiên (trình duyệt). Lỗi bộ nhớ (chế độ riêng tư…) → vẫn trả kết quả, không lưu. */
 export function captureAttribution() {
   let prev = null;
-  try { prev = JSON.parse(sessionStorage.getItem(ATTR_KEY) || 'null'); } catch { prev = null; }
+  try { prev = JSON.parse(sessionStorage.getItem(ATTR_STORE) || 'null'); } catch { prev = null; }
   const next = nextAttribution({ search: location.search, pathname: location.pathname, host: location.host, referrer: document.referrer }, prev);
-  try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(next)); } catch { /* bỏ qua */ }
+  try { sessionStorage.setItem(ATTR_STORE, JSON.stringify(next)); } catch { /* bỏ qua */ }
   return next;
 }
