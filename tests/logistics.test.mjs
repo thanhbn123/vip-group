@@ -128,6 +128,8 @@ test('production KHÔNG chứa dữ liệu MẪU, giá, thời gian giao hay đ�
     const html = readFileSync(file, 'utf8').replace(/<section class="section ex-section" id="vi-du-tinh-cuoc"[\s\S]*?<\/section>/, '')
       .replace(/<section class="section section-alt" id="phi-dich-vu-order"[^>]*data-owner-terms[\s\S]*?<\/section>/, '')
       .replace(/<section class="section commit-band" id="cam-ket"[^>]*data-owner-terms[\s\S]*?<\/section>/, '')
+      // VIPG-WEB-044: bảng giá chính ngạch (owner 14/12/2026, src/data/vi/chinh-ngach.ts) — kiểm riêng ở tests/chinh-ngach.test.mjs.
+      .replace(/<section class="section" id="chinh-ngach"[^>]*data-owner-terms[\s\S]*?<\/section>/, '')
       .replace(/2 ngày từ kho Trung Quốc về kho Việt Nam/g, ' ')
       // VIPG-WEB-042: nội dung trang chính sách (mức owner duyệt 10/12/2026: cọc, hoàn tiền, thời hạn) — kiểm riêng ở tests/legal.test.mjs.
       .replace(/<article class="prose policy" data-owner-policy[^>]*>[\s\S]*?<\/article>/, '');
