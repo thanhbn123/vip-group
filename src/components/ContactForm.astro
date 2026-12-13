@@ -124,6 +124,7 @@ const needs = [
 </style>
 
 <script>
+  import { captureAttribution, leadUtm } from '../lib/attribution.js';
   type TS = { getResponse: (el?: Element) => string | undefined; reset: (el?: Element) => void };
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   if (form) {
@@ -150,12 +151,8 @@ const needs = [
         const msg = $<HTMLTextAreaElement>('cf-message');
         if (!msg.value) msg.value = 'Đăng ký khách hàng VIP GROUP — đề nghị cấp mã khách hàng.';
       }
-      const ref = document.referrer ? new URL(document.referrer).host : '';
-      const utm = {
-        source: params.get('utm_source') ?? (ref && ref !== location.host ? ref : ''),
-        medium: params.get('utm_medium') ?? '',
-        campaign: params.get('utm_campaign') ?? '',
-      };
+      // Nguồn khách của cả phiên (VIPG-WEB-044): vào landing có UTM rồi sang trang khác điền form vẫn giữ nguồn.
+      const utm = leadUtm(captureAttribution());
       const phoneOk = (v: string) => /^0(3|5|7|8|9)\d{8}$/.test(v.replace(/[\s.\-()]/g, '').replace(/^\+84/, '0'));
       const track = (event: string, data: Record<string, unknown> = {}) => {
         const w = window as Window & { dataLayer?: unknown[] };
