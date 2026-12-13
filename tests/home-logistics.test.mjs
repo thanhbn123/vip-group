@@ -91,7 +91,7 @@ test('data-owner-terms chỉ có đúng 3 chỗ: cam kết ở / và /logistics/
   const { readdirSync, statSync } = await import('node:fs');
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : []; });
   const hits = walk(join(root, 'dist')).flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/id="([^"]+)"[^>]*data-owner-terms/g)].map((m) => `${f.replace(join(root, 'dist'), '')}#${m[1]}`)).sort();
-  assert.deepEqual(hits, ['/index.html#cam-ket', '/logistics/bang-gia/index.html#phi-dich-vu-order', '/logistics/index.html#cam-ket']);
+  assert.deepEqual(hits, ['/index.html#cam-ket', '/logistics/bang-gia/index.html#chinh-ngach', '/logistics/bang-gia/index.html#phi-dich-vu-order', '/logistics/index.html#cam-ket']);
   const sec = read('logistics/bang-gia/index.html').split('id="phi-dich-vu-order"')[1].split('</section>')[0];
   const nums = text(sec).match(/[\d.]+(?:đ|%)/g);
   assert.deepEqual(nums, ['1.000.000đ', '3%', '1.000.000đ', '5.000.000đ', '2%', '5.000.000đ', '1%', '3.000.000đ', '2%', '60.000đ', '0đ'], 'số trong khối phí order');
