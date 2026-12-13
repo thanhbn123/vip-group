@@ -756,6 +756,8 @@ export default {
     if (pathname === '/api/ship/quote') return handleShip(request, env, 'quote');
     if (pathname === '/api/ship/request') return handleShip(request, env, 'request');
     if (pathname.startsWith('/api/')) return json(404, { ok: false, error: 'not_found' });
+    // VIPG-WEB-045 (owner 14/12/2026): ẩn trang Công ty thành viên — đường dẫn cũ chuyển về trang chủ.
+    if (pathname === '/cong-ty-thanh-vien' || pathname === '/cong-ty-thanh-vien/') return Response.redirect(`${new URL(request.url).origin}/`, 301);
     // VIPG-WEB-030: trang chủ + /tin-tuc/… + /zh/tin-tuc/… (tin tức từ CRM)
     if (pathname === '/' || /^\/(zh\/)?tin-tuc(\/|$)/.test(pathname)) return handleNews(request, env, ctx);
     return env.ASSETS.fetch(request);
