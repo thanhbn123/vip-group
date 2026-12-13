@@ -2,7 +2,7 @@
 // Danh sách dưới là các chuỗi đã từng xuất hiện ở bản nháp hoặc bị verifier gắn cờ.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -75,14 +75,12 @@ test('dữ liệu pháp nhân hiển thị trên site (không còn "Đang cập 
   }
 });
 
-test('công ty thành viên (owner 07/11/2026 tách VIPORDER): trang thành viên có ghi chú ĐKDN; trang chủ không còn khối thành viên', () => {
-  assert.ok(!readFileSync(join(dist, 'index.html'), 'utf8').includes('id="members-title"'), 'trang chủ không hiện khối Công ty thành viên khi chưa có thành viên');
-  for (const f of ['cong-ty-thanh-vien/index.html']) {
-    const t = text(readFileSync(join(dist, f), 'utf8'));
-    assert.ok(!t.includes('Đang hoàn thiện'), `${f}: còn thẻ giữ chỗ`);
-    assert.ok(!t.includes('Công ty thành viên khối'), `${f}: còn nhãn giữ chỗ`);
-    assert.ok(t.includes('chưa có công ty thành viên riêng'), `${f}: thiếu ghi chú`);
-    assert.ok(t.includes('CÔNG TY TNHH VIP GROUP trực tiếp thực hiện theo ngành nghề đăng ký'), `${f}: ghi chú thiếu nguồn`);
+test('công ty thành viên ẩn (owner 14/12/2026, VIPG-WEB-045): không có trang, menu và liên kết; tuyển dụng gửi email chính thức', () => {
+  assert.ok(!existsSync(join(dist, 'cong-ty-thanh-vien/index.html')), 'không còn trang Công ty thành viên');
+  for (const f of ['index.html', 'logistics/index.html', 'gioi-thieu/index.html']) {
+    const h = readFileSync(join(dist, f), 'utf8');
+    assert.ok(!h.includes('id="members-title"'), `${f}: còn khối Công ty thành viên`);
+    assert.ok(!h.includes('href="/cong-ty-thanh-vien/"'), `${f}: còn liên kết Công ty thành viên`);
   }
   const tuyen = readFileSync(join(dist, 'tuyen-dung/index.html'), 'utf8');
   assert.ok(tuyen.includes('mailto:viporder@vipgroup.com.vn'), 'tuyển dụng phải gửi về email chính thức');

@@ -142,3 +142,13 @@ test('_routes.json đưa /shop qua worker', () => {
   const routes = JSON.parse(readFileSync(join(root, 'public/_routes.json'), 'utf8'));
   assert.ok(routes.include.includes('/shop') && routes.include.includes('/shop/*'));
 });
+
+test('VIPG-WEB-045: /cong-ty-thanh-vien(/) chuyển 301 về trang chủ', async () => {
+  for (const p of ['/cong-ty-thanh-vien', '/cong-ty-thanh-vien/']) {
+    const r = await worker.fetch(new Request(`https://www.vipgroup.com.vn${p}`), {}, {});
+    assert.equal(r.status, 301);
+    assert.equal(r.headers.get('location'), 'https://www.vipgroup.com.vn/');
+  }
+  const routes = JSON.parse(readFileSync(join(root, 'public/_routes.json'), 'utf8'));
+  assert.ok(routes.include.includes('/cong-ty-thanh-vien') && routes.include.includes('/cong-ty-thanh-vien/'));
+});

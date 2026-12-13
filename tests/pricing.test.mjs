@@ -125,6 +125,7 @@ test('không ảnh hưởng nội dung trang chủ đang chạy: title, H1, các
     .replace(/<section class="section dr-section"[\s\S]*?<\/section>/, '')).replace(/© \d{4}/, '')
     .replace(/Chính sách bảo mật · /, '').replace(/0961 102 655/g, '0961102655').replace(/ Xem thêm: Vận chuyển hàng Trung Quốc về Bắc Ninh · Vận chuyển Thâm Quyến về Việt Nam /, ' ').replace(/ Logistics /g, ' ').replace(/ Dịch vụ vận chuyển Trung Quốc – Việt Nam → /, ' ');
   // Thay đổi có chủ đích duy nhất ngoài bảng giá: owner đổi Hotline/Zalo 0968961962 → 0961102655 (06/11/2026).
+  // VIPG-WEB-045 (owner 14/12/2026): bỏ mục "Công ty thành viên" ở menu + chân trang.
   const liveNewPhone = live.replace(/0968961962/g, '0961102655').replace(/\+84968961962/g, '+84961102655');
-  assert.equal(strip(html), strip(liveNewPhone), 'ngoài khối bảng giá + số điện thoại mới, nội dung chữ trang chủ phải giống hệt bản production');
+  assert.equal(strip(html), strip(liveNewPhone).replace(/ Công ty thành viên Tin tức /g, ' Tin tức '), 'ngoài khối bảng giá + số điện thoại mới, nội dung chữ trang chủ phải giống hệt bản production');
 });
