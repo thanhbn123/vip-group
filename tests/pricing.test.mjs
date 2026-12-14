@@ -127,5 +127,8 @@ test('không ảnh hưởng nội dung trang chủ đang chạy: title, H1, các
   // Thay đổi có chủ đích duy nhất ngoài bảng giá: owner đổi Hotline/Zalo 0968961962 → 0961102655 (06/11/2026).
   // VIPG-WEB-045 (owner 14/12/2026): bỏ mục "Công ty thành viên" ở menu + chân trang.
   const liveNewPhone = live.replace(/0968961962/g, '0961102655').replace(/\+84968961962/g, '+84961102655');
-  assert.equal(strip(html), strip(liveNewPhone).replace(/ Công ty thành viên Tin tức /g, ' Tin tức '), 'ngoài khối bảng giá + số điện thoại mới, nội dung chữ trang chủ phải giống hệt bản production');
+  // VIPG-WEB-046 (owner 14/12/2026): khối giới thiệu "Việt hóa video", mục menu/chân trang và link trên thẻ lĩnh vực Công nghệ — kiểm ở tests/viet-hoa-video.test.mjs.
+  const dropVideo = (h) => strip(h.replace(/<section class="section video-teaser"[\s\S]*?<\/section>/, ''))
+    .replace(/ Việt hóa video sản phẩm → /, ' ').replace(/ Việt hóa video /g, ' ');
+  assert.equal(dropVideo(html), strip(liveNewPhone).replace(/ Công ty thành viên Tin tức /g, ' Tin tức '), 'ngoài khối bảng giá + số điện thoại mới, nội dung chữ trang chủ phải giống hệt bản production');
 });
