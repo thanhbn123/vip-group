@@ -45,7 +45,7 @@ const n = company.name;
     <li>Ngân hàng — để đối soát và hoàn tiền;</li>
     <li>Cơ quan nhà nước có thẩm quyền — khi pháp luật yêu cầu.</li>
   </ul>
-  <p>Nhà cung cấp hạ tầng: Cloudflare (vận hành website, chống spam Turnstile), Google Workspace của công ty (sổ ghi nhận yêu cầu), Zalo (thông báo), máy chủ riêng của {n} (CRM, VIP SHOP). Một số nhà cung cấp có thể đặt máy chủ ở nước ngoài. <strong>Chúng tôi không bán dữ liệu của bạn.</strong></p>
+  <p>Nhà cung cấp hạ tầng: Cloudflare (vận hành website, chống spam Turnstile), Google Workspace của công ty (sổ ghi nhận yêu cầu dự phòng), Google Analytics và Google Tag Manager (đo lượt truy cập, hiệu quả quảng cáo — chỉ khi bạn đồng ý cookie, xem mục 8), Zalo (thông báo), máy chủ riêng của {n} (CRM, VIP SHOP). Một số nhà cung cấp có thể đặt máy chủ ở nước ngoài. <strong>Chúng tôi không bán dữ liệu của bạn.</strong></p>
 
   <h2>5. Thời hạn lưu</h2>
   <ul>
@@ -60,8 +60,10 @@ const n = company.name;
   <h2>7. Quyền của bạn</h2>
   <p>Bạn có quyền được biết, đồng ý hoặc rút lại sự đồng ý, xem, chỉnh sửa, yêu cầu xóa, hạn chế xử lý, phản đối xử lý, nhận bản sao dữ liệu và khiếu nại. Gửi yêu cầu tới <a class="text-link" href={`mailto:${contact.email}`}>{contact.email}</a>; chúng tôi phản hồi trong thời hạn pháp luật quy định.</p>
 
-  <h2>8. Cookie và lưu trữ trên trình duyệt</h2>
-  <p>Website chỉ dùng cookie và bộ nhớ trình duyệt cần thiết (đăng nhập, giỏ hàng, ghi nhớ lựa chọn hiển thị, chống spam). Website không gắn công cụ quảng cáo hay theo dõi của bên thứ ba. Bạn có thể chặn cookie trong trình duyệt; một số chức năng khi đó có thể không hoạt động.</p>
+  <h2 id="cookie">8. Cookie và lưu trữ trên trình duyệt</h2>
+  <p><strong>Cần thiết (luôn bật):</strong> đăng nhập, giỏ hàng, ghi nhớ lựa chọn hiển thị, chống spam (Cloudflare Turnstile), ghi nhớ lựa chọn cookie của bạn (12 tháng), và ghi nhớ nguồn truy cập trong phiên (ví dụ bạn đến từ quảng cáo nào) để gắn đúng nguồn cho yêu cầu liên hệ — phần này không chứa họ tên, số điện thoại và tự xóa khi đóng trình duyệt.</p>
+  <p><strong>Đo lường và quảng cáo (chỉ khi bạn bấm “Đồng ý”):</strong> Google Analytics qua Google Tag Manager đặt cookie để thống kê lượt truy cập, trang được xem, nút được bấm và đánh giá hiệu quả quảng cáo. Khi chưa đồng ý hoặc đã từ chối, Google chỉ nhận tín hiệu tổng hợp không đặt cookie (chế độ đồng ý của Google). Chúng tôi không gửi họ tên, số điện thoại, email hay nội dung bạn nhập vào form cho các công cụ này.</p>
+  <p>Bạn có thể đổi lựa chọn bất cứ lúc nào: <button type="button" class="text-link link-button" data-consent-open>Cài đặt cookie</button>. Bạn cũng có thể chặn cookie trong trình duyệt; một số chức năng khi đó có thể không hoạt động.</p>
 
   <h2>9. Thay đổi chính sách</h2>
   <p>Khi chính sách thay đổi, chúng tôi cập nhật tại trang này và ghi rõ ngày cập nhật. Thay đổi quan trọng sẽ được thông báo trên trang chủ hoặc qua Zalo/email.</p>

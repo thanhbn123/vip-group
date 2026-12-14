@@ -7,6 +7,7 @@ import { defaultLocale, htmlLang, type Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
 import { DEMO } from '../lib/mode';
 import TrackEvents from '../components/logistics/TrackEvents.astro';
+import Analytics from '@vipg/analytics';
 
 interface Props {
   title: string;
@@ -44,5 +45,7 @@ const ui = t(locale);
     <Footer locale={locale} />
     {/* Đo lường nút gọi/Zalo/báo giá trên MỌI trang (chỉ dataLayer, không script ngoài, không dữ liệu cá nhân). */}
     <TrackEvents />
+    {/* GTM + banner đồng ý cookie (VIPG-WEB-044): mặc định từ chối, chỉ đo đầy đủ khi khách Đồng ý. */}
+    <Analytics />
   </body>
 </html>

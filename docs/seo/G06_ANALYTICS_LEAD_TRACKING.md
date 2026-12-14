@@ -46,3 +46,12 @@ Hiện form **không gửi dữ liệu lên máy chủ** (khách tự gửi qua 
 - CRM VIP GROUP: chỉ tích hợp qua interface/API được owner cung cấp; **không ghi trực tiếp vào DB CRM thật**.
 - Thông báo: Zalo OA / email nội bộ khi có lead mới.
 - Đồng ý xử lý dữ liệu cá nhân (checkbox + link chính sách) trước khi gửi.
+
+## 5. VIPG-WEB-044 (14/12/2026) — ĐÃ GẮN GTM + ĐỒNG Ý COOKIE
+
+- Owner tạo GA4 `G-ENV5VPLGFE` (tài sản vipgroup.com.vn) và GTM `GTM-M5JBZXB8`. Web **chỉ gắn GTM** (`src/components/Analytics.astro`); GA4 (và sau này Meta Pixel) cấu hình **bên trong GTM** → không đếm trùng, đổi thẻ không cần sửa web.
+- Consent Mode v2: mặc định `denied` cả 4 loại trước khi tải `gtm.js`; banner "Từ chối / Đồng ý", lưu 12 tháng (`vipg_consent_v1`, localStorage); nút "Cài đặt cookie" ở chân trang + chính sách bảo mật mục 8 (`#cookie`).
+- Nguồn khách giữ trong phiên (`src/lib/attribution.js`, sessionStorage `vipg_attr_v1`): utm_source/medium/campaign/term/content, gclid → google/cpc, fbclid → facebook, trang vào đầu. Form gửi 5 khóa UTM về CRM (hợp đồng CRM). gclid/fbclid/trang vào đầu CHƯA vào CRM (cần mở rộng hợp đồng intake — giai đoạn CRM).
+- CSP mở: script-src `https://www.googletagmanager.com`; connect-src/img-src `*.google-analytics.com`, `*.analytics.google.com`, `*.googletagmanager.com`. Thêm Meta Pixel sau này phải mở thêm `connect.facebook.net` / `www.facebook.com` (và sửa tests/analytics.test.mjs).
+- Tắt: build `VIPG_GTM_ID=` (rỗng); bản DEMO và bản dưới thư mục con tự tắt.
+- Việc owner trong GTM: tạo thẻ "Google tag" với `G-ENV5VPLGFE`, kích hoạt All Pages; tạo thẻ GA4 Event cho `lead_submit`, `zalo_click`, `call_click`, `quote_cta_click` (biến sự kiện tùy chỉnh); Xuất bản. Trong GA4 đánh dấu `lead_submit` là sự kiện chính.

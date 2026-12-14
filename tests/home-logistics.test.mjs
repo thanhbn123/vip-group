@@ -244,8 +244,8 @@ test('/logistics/giao-hang-noi-dia/: bản đồ tự host, nhãn giá tạm tí
   assert.match(html, /Giá tạm tính, VIP xác nhận khi duyệt/);
   assert.match(html, /src="\/vendor\/leaflet\/leaflet\.js"/);
   assert.doesNotMatch(html, /unpkg|cdnjs|jsdelivr/);
-  assert.match(html, /img-src 'self' data: https:\/\/tile\.openstreetmap\.org https:\/\/\*\.tile\.openstreetmap\.org https:\/\/\*\.basemaps\.cartocdn\.com;/);
-  assert.match(html, /connect-src 'self'( https:\/\/[^; ]+)?;/);
+  assert.match(html, /img-src 'self' data: https:\/\/tile\.openstreetmap\.org https:\/\/\*\.tile\.openstreetmap\.org https:\/\/\*\.basemaps\.cartocdn\.com(?: https:\/\/\*\.(?:google-analytics|googletagmanager)\.com)*;/);
+  assert.match(html, /connect-src 'self'( https:\/\/[^; ]+)*;/);
   assert.doesNotMatch(html, /<form[^>]*action=/);
   assert.doesNotMatch(html, /<(input|textarea)[^>]*\sname="(?!sq-opt)/);
   for (const f of ['leaflet.js', 'leaflet.css', 'images/marker-icon.png', 'images/marker-shadow.png', 'images/layers.png']) assert.ok(existsSync(join(root, 'dist/vendor/leaflet', f)), f);

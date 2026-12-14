@@ -22,7 +22,7 @@ test('mặc định TẮT: build production không có khung chat, CSP connect-s
   { skip: process.env.PUBLIC_CHAT_WIDGET === '1' && 'dist/ đang build với PUBLIC_CHAT_WIDGET=1' }, () => {
   const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
   assert.doesNotMatch(html, /phong-chat|data-cc-|cc-fab|cc-panel/, 'cả markup lẫn CSS của khung chat không được lọt vào');
-  assert.match(cspOf(html), /connect-src 'self';/);
+  assert.match(cspOf(html), /connect-src 'self'(?: https:\/\/\*\.(?:google-analytics|analytics\.google|googletagmanager)\.com)*;/, 'chỉ self (+ miền GA4 khi bật GTM — VIPG-WEB-044)');
   const astroDir = join(root, 'dist/_astro');
   assert.ok(!existsSync(astroDir) || !readdirSync(astroDir).some((f) => /CommunityChat|community-chat/i.test(f)), 'không phát hành script khung chat khi tắt');
 });
@@ -38,7 +38,7 @@ test('bật PUBLIC_CHAT_WIDGET=1: khung + nút nổi + sheet; CSP mở đúng or
     assert.match(html, /href="https:\/\/dangnhap\.vipgroup\.com\.vn\/"[^>]*data-track-location="community_chat"/);
     assert.match(html, /<dialog class="cc-sheet[^"]*" id="cc-sheet"/);
     assert.match(html, /aria-live="polite"/);
-    assert.match(cspOf(html), /connect-src 'self' https:\/\/khachhang\.vipgroup\.com\.vn;/);
+    assert.match(cspOf(html), /connect-src 'self' https:\/\/khachhang\.vipgroup\.com\.vn(?: https:\/\/\*\.(?:google-analytics|analytics\.google|googletagmanager)\.com)*;/);
     assert.doesNotMatch(cspOf(html), /unsafe-inline|unsafe-eval/);
     // Trang khác không có khung.
     assert.doesNotMatch(readFileSync(join(out, 'gioi-thieu/index.html'), 'utf8'), /data-cc-root/);

@@ -72,7 +72,7 @@ export function validate(body, now = Date.now()) {
       idempotency_key: key,
       source: 'vipgroup.com.vn',
       page,
-      utm: { source: clean(utm.source, 80), medium: clean(utm.medium, 80), campaign: clean(utm.campaign, 120) },
+      utm: { source: clean(utm.source, 80), medium: clean(utm.medium, 80), campaign: clean(utm.campaign, 120), term: clean(utm.term, 120), content: clean(utm.content, 120) },
       name, phone, email, need, route, weight_kg: weight, message,
       consent_at: new Date(now).toISOString(),
       created_at: new Date(now).toISOString(),
