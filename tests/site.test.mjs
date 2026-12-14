@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const SITE = 'https://www.vipgroup.com.vn';
 
-const PAGES = ['/', '/gioi-thieu/', '/linh-vuc-hoat-dong/', '/tin-tuc/', '/tuyen-dung/', '/lien-he/'];
+const PAGES = ['/', '/gioi-thieu/', '/linh-vuc-hoat-dong/', '/viet-hoa-video/', '/tin-tuc/', '/tuyen-dung/', '/lien-he/'];
 // Trang ngoài menu nhưng vào sitemap (VIPG-WEB-023).
 const SITEMAP_EXTRA = ['/chinh-sach-bao-mat/', '/dieu-khoan/', '/chinh-sach-van-chuyen/', '/chinh-sach-doi-tra/', '/chinh-sach-thanh-toan/', '/giai-quyet-khieu-nai/'];
 // Trang Logistics trạng thái `ready` (VIPG-WEB-021) — cũng phải nằm trong sitemap. Trang `pending` thì không.

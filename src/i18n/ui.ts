@@ -22,6 +22,8 @@ const ui = {
       { key: 'about', label: 'Giới thiệu', href: '/gioi-thieu/' },
       { key: 'sectors', label: 'Lĩnh vực hoạt động', href: '/linh-vuc-hoat-dong/' },
       { key: 'logistics', label: 'Logistics', href: '/logistics/' },
+      // VIPG-WEB-046 (owner 14/12/2026: "Trang riêng + menu").
+      { key: 'video', label: 'Việt hóa video', href: '/viet-hoa-video/' },
       { key: 'news', label: 'Tin tức', href: '/tin-tuc/' },
       { key: 'careers', label: 'Tuyển dụng', href: '/tuyen-dung/' },
       { key: 'contact', label: 'Liên hệ', href: '/lien-he/' },

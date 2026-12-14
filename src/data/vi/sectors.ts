@@ -15,6 +15,8 @@ export const sectors: Sector[] = [
     title: 'Công nghệ – Phần mềm – AI',
     summary: 'Xây dựng nền tảng số, phần mềm quản trị, tự động hoá quy trình và ứng dụng AI cho doanh nghiệp.',
     focus: ['Phần mềm quản trị', 'Tự động hoá quy trình', 'AI & dữ liệu doanh nghiệp'],
+    // VIPG-WEB-046: dịch vụ Việt hóa video (tiện ích Chrome) thuộc khối Công nghệ – AI.
+    link: { href: '/viet-hoa-video/', label: 'Việt hóa video sản phẩm' },
   },
   {
     id: 'real-estate',
