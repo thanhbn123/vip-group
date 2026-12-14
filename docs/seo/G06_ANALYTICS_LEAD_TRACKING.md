@@ -16,6 +16,8 @@
 | `register_click` | Đăng ký mã khách hàng (sang viporder.com.vn) | `link_location`, `route` |
 | `tracking_click`, `portal_login_click` | Tra cứu vận đơn / đăng nhập cổng KH | `link_location` |
 | `provider_site_click`, `email_click` | Sang website VIPORDER / bấm email | `link_location` |
+| `video_extension_click` | Sang cổng Việt hóa video `video.vipgroup.com.vn` (VIPG-WEB-046; `video_hero`, `video_steps`) | `link_location` |
+| `video_page_click` | Từ trang chủ vào `/viet-hoa-video/` (`home_teaser`) | `link_location` |
 
 ## 2. Việc owner làm để bật GA4 (OWNER ACTION)
 
