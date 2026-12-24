@@ -251,13 +251,13 @@ const T = {
     listTitle: 'Tin tức', listLead: 'Tin tức, thông báo và hoạt động chính thức của VIP GROUP và các công ty thành viên.',
     listDesc: 'Tin tức, thông báo và hoạt động chính thức của VIP GROUP cùng các công ty thành viên trong hệ sinh thái.',
     empty: 'Chưa có tin tức.', emptySub: 'Thông tin chính thức từ VIP GROUP sẽ được đăng tại đây.', other: '中文', otherLang: 'zh', published: 'Đăng ngày',
-    cats: { company: 'Tin công ty', announcement: 'Thông báo', logistics: 'Kiến thức logistics', careers: 'Tuyển dụng' },
+    cats: { company: 'Tin công ty', announcement: 'Thông báo', logistics: 'Kiến thức logistics', careers: 'Tuyển dụng', product: 'Sản phẩm' },
   },
   zh: {
     base: '/zh/tin-tuc/', html: 'zh-CN', og: 'zh_CN', home: '首页', news: '新闻', all: '全部', back: '← 返回新闻列表', read: '阅读全文 →',
     listTitle: '新闻资讯', listLead: 'VIP GROUP 及成员公司的官方新闻、公告与动态。', listDesc: 'VIP GROUP 及成员公司的官方新闻、公告与动态。',
     empty: '暂无新闻。', emptySub: 'VIP GROUP 的官方信息将在此发布。', other: 'Tiếng Việt', otherLang: 'vi', published: '发布日期',
-    cats: { company: '公司新闻', announcement: '通知公告', logistics: '物流知识', careers: '招聘信息' },
+    cats: { company: '公司新闻', announcement: '通知公告', logistics: '物流知识', careers: '招聘信息', product: '产品' },
   },
 };
 
