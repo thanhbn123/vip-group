@@ -1,11 +1,12 @@
 ---
 /**
- * Lớp sự kiện chuyển đổi (G06). Chỉ đẩy vào `window.dataLayer` — KHÔNG tải GA4/GTM ở đây.
- * Khi owner cấp GA4 Measurement ID / GTM ID: nạp thẻ ở BaseLayout + mở CSP cho googletagmanager.com
- * (xem docs/seo/G06_ANALYTICS_LEAD_TRACKING.md). Sự kiện không chứa họ tên, SĐT, email.
+ * Lớp sự kiện chuyển đổi (G06). Chỉ đẩy vào `window.dataLayer` — GTM nạp ở components/Analytics.astro (VIPG-WEB-044).
+ * Sự kiện không chứa họ tên, SĐT, email. Kèm ghi nhớ nguồn khách trong phiên (lib/attribution.js).
  */
 ---
 <script>
+  import { captureAttribution } from '../../lib/attribution.js';
+  captureAttribution();
   type W = Window & { dataLayer?: Record<string, unknown>[] };
   const push = (event: string, data: Record<string, unknown> = {}) => {
     const w = window as W;

@@ -315,10 +315,13 @@ test('thương hiệu tập đoàn: trang chủ giữ nguyên H1/title; link Log
   assert.equal((html.match(/href="\/logistics\/bang-gia\/"/g) ?? []).length, 1, 'bảng giá trang chủ → bảng giá chi tiết');
 });
 
-test('lớp đo lường: chỉ dataLayer, không tải script bên thứ ba, không gửi dữ liệu cá nhân', () => {
+test('lớp đo lường: dataLayer + đúng 1 mã GTM (VIPG-WEB-044), không script quảng cáo khác, không gửi dữ liệu cá nhân', () => {
   for (const p of BUILT) {
     const html = read(p);
-    assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com|connect\.facebook\.net/, p);
+    // GTM chỉ được nạp bằng script đã băm (Analytics.astro) qua data-gtm — không thẻ <script src> GA/GTM/Facebook viết tay.
+    assert.doesNotMatch(html, /<script[^>]+src="https:\/\/(www\.googletagmanager\.com|[^"]*google-analytics\.com|connect\.facebook\.net)/, p);
+    assert.doesNotMatch(html, /connect\.facebook\.net|fbq\(/, p);
+    assert.equal((html.match(/data-gtm="GTM-M5JBZXB8"/g) ?? []).length, 1, `${p}: phải có đúng 1 khối GTM`);
   }
   const all = allHtml(dist).map((f) => readFileSync(f, 'utf8')).join('\n');
   const assetJs = existsSync(join(dist, '_astro')) ? readdirSync(join(dist, '_astro')).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(dist, '_astro', f), 'utf8')).join('\n') : '';

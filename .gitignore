@@ -15,3 +15,4 @@ evidence/**/*.png
 dist-chat/
 dist-chat-test*/
 dist-demo-home/
+dist-test-nogtm/

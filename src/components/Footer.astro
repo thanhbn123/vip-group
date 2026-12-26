@@ -45,7 +45,7 @@ const rep = company.legalRepresentative;
   </div>
   <div class="container footer-bottom">
     <span>© {year} {company.legalName ?? company.name}</span>
-    <span><a href={contact.lead.privacyHref}>Chính sách bảo mật</a> · {contact.domain}</span>
+    <span><a href={contact.lead.privacyHref}>Chính sách bảo mật</a>{__VIPG_GTM__ && <> · <button type="button" class="link-button" data-consent-open>Cài đặt cookie</button></>} · {contact.domain}</span>
   </div>
 </footer>
 

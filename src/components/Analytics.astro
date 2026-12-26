@@ -1,0 +1,80 @@
+---
+/**
+ * VIPG-WEB-044 — Google Tag Manager + banner đồng ý cookie (Consent Mode v2).
+ * - Mã GTM lấy từ astro.config (__VIPG_GTM__, mặc định GTM-M5JBZXB8 do owner tạo 14/12/2026; GA4 G-ENV5VPLGFE cấu hình TRONG GTM).
+ * - Mặc định từ chối mọi loại lưu trữ quảng cáo/phân tích TRƯỚC khi tải gtm.js; chỉ "granted" khi khách bấm Đồng ý.
+ * - Không mã GTM (bản DEMO / build thử VIPG_GTM_ID=) → không render gì, không tải script ngoài.
+ * - Script đi qua Astro (tự băm vào CSP), không dùng is:inline. Không gửi dữ liệu cá nhân vào dataLayer.
+ */
+const gtm: string = __VIPG_GTM__;
+---
+{gtm && (
+  <div class="consent" data-consent data-gtm={gtm} role="region" aria-label="Lựa chọn cookie" hidden>
+    <p class="consent-text">
+      Chúng tôi dùng cookie để đo lượt truy cập và hiệu quả quảng cáo (Google). Bạn có thể từ chối, website vẫn dùng bình thường.{' '}
+      <a href="/chinh-sach-bao-mat/#cookie">Chi tiết</a>
+    </p>
+    <div class="consent-actions">
+      <button type="button" class="btn-ghost" data-consent-choice="denied">Từ chối</button>
+      <button type="button" class="btn-accept" data-consent-choice="granted">Đồng ý</button>
+    </div>
+  </div>
+)}
+
+<style>
+  .consent {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+    max-width: 760px; margin: 0 auto; padding: 14px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+    background: #fff; color: #1d1d1f; border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); font-size: 14px; line-height: 1.5;
+  }
+  .consent[hidden] { display: none; }
+  .consent-text { margin: 0; flex: 1 1 320px; color: #1d1d1f; }
+  .consent-text a { color: var(--brand, #d0071a); font-weight: 600; }
+  .consent-actions { display: flex; gap: 8px; flex: 0 0 auto; margin-left: auto; }
+  .consent button { min-height: 44px; padding: 0 18px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn-ghost { background: #fff; color: #1d1d1f; border: 1px solid rgba(0, 0, 0, .25); }
+  .btn-accept { background: var(--brand, #d0071a); color: #fff; border: 1px solid transparent; }
+  .consent button:focus-visible { outline: 3px solid var(--brand-dark, #7a0410); outline-offset: 2px; }
+  /* Thanh liên hệ dính đáy trên mobile (StickyBar) cao ~64px → đẩy banner lên trên. */
+  @media (max-width: 760px) { .consent { bottom: 76px; } .consent-actions { width: 100%; } .consent button { flex: 1; } }
+</style>
+
+<script>
+  import { consentState, readConsent, saveConsent } from '../lib/consent.js';
+
+  const box = document.querySelector<HTMLElement>('[data-consent]');
+  const id = box?.dataset.gtm ?? '';
+  if (box && /^GTM-[A-Z0-9]{4,12}$/.test(id)) {
+    const w = window as Window & { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    // gtag() phải đẩy đối tượng `arguments` (không phải mảng) — đúng cú pháp Consent Mode của Google.
+    // eslint-disable-next-line prefer-rest-params
+    function gtag(..._args: unknown[]) { w.dataLayer!.push(arguments); }
+    gtag('consent', 'default', { ...consentState('denied'), wait_for_update: 500 });
+    gtag('set', 'ads_data_redaction', true);
+    const saved = readConsent();
+    if (saved === 'granted') gtag('consent', 'update', consentState('granted'));
+
+    w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(s);
+
+    const choose = (choice: 'granted' | 'denied') => {
+      saveConsent(choice);
+      gtag('consent', 'update', consentState(choice));
+      w.dataLayer!.push({ event: 'consent_choice', consent: choice });
+      box.hidden = true;
+    };
+    box.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
+      b.addEventListener('click', () => choose(b.dataset.consentChoice === 'granted' ? 'granted' : 'denied')));
+    // Nút "Cài đặt cookie" (chân trang, trang chính sách) mở lại banner.
+    document.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement | null)?.closest('[data-consent-open]')) { box.hidden = false; box.querySelector<HTMLButtonElement>('.btn-accept')?.focus(); }
+    });
+    if (!saved) box.hidden = false;
+  }
+</script>

@@ -4,7 +4,7 @@
  * Trường `null` = owner chưa cung cấp → trang/footer KHÔNG hiện dòng đó (không in chữ giữ chỗ).
  * `npm test` (tests/legal.test.mjs) liệt kê trường còn thiếu; KHÔNG nộp hồ sơ khi còn thiếu.
  */
-export const POLICY_UPDATED = '11/12/2026';
+export const POLICY_UPDATED = '14/12/2026';
 
 export const legal = {
   /** Ngày cấp lần đầu Giấy CN ĐKDN (= ngày thành lập trong company.ts). */

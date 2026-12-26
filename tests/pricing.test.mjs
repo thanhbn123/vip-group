@@ -122,7 +122,9 @@ test('không ảnh hưởng nội dung trang chủ đang chạy: title, H1, các
     // VIPG-WEB-038 (owner 27/11/2026): khung bảng tỷ giá CNY nổi góc trái (ẩn tới khi CRM trả bảng) — kiểm ở tests/home-logistics.test.mjs.
     .replace(/<aside class="fxb"[\s\S]*?<\/aside>/, '')
     // VIPG-WEB-040 (owner 27/11/2026): khung "Gọi giao hàng" — kiểm ở tests/home-logistics.test.mjs
-    .replace(/<section class="section dr-section"[\s\S]*?<\/section>/, '')).replace(/© \d{4}/, '')
+    .replace(/<section class="section dr-section"[\s\S]*?<\/section>/, '')
+    // VIPG-WEB-044 (owner duyệt 14/12/2026): banner đồng ý cookie + nút "Cài đặt cookie" chân trang — kiểm ở tests/analytics.test.mjs.
+    .replace(/<div class="consent"[\s\S]*?<\/div>\s*<\/div>/, '').replace(/ · <button[^>]*data-consent-open[^>]*>Cài đặt cookie<\/button>/, '')).replace(/© \d{4}/, '')
     .replace(/Chính sách bảo mật · /, '').replace(/0961 102 655/g, '0961102655').replace(/ Xem thêm: Vận chuyển hàng Trung Quốc về Bắc Ninh · Vận chuyển Thâm Quyến về Việt Nam /, ' ').replace(/ Logistics /g, ' ').replace(/ Dịch vụ vận chuyển Trung Quốc – Việt Nam → /, ' ');
   // Thay đổi có chủ đích duy nhất ngoài bảng giá: owner đổi Hotline/Zalo 0968961962 → 0961102655 (06/11/2026).
   // VIPG-WEB-045 (owner 14/12/2026): bỏ mục "Công ty thành viên" ở menu + chân trang.
