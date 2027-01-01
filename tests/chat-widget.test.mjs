@@ -12,14 +12,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cspOf = (html) => html.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/)?.[1] ?? '';
 const build = (outDir, env) => {
   const clean = { ...process.env };
-  for (const k of ['PUBLIC_CHAT_WIDGET', 'PUBLIC_CHAT_API_BASE', 'VIPG_BASE', 'VIPG_OUTDIR']) delete clean[k];
+  for (const k of ['PUBLIC_CHAT_WIDGET', 'PUBLIC_CHAT_API_BASE', 'VIPG_BASE', 'VIPG_OUTDIR', 'VIPG_CHAT_UNRETIRE']) delete clean[k];
   const r = spawnSync('npx', ['astro', 'build'], { cwd: root, encoding: 'utf8', env: { ...clean, VIPG_OUTDIR: outDir, ...env } });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   return join(root, outDir);
 };
 
 test('mặc định TẮT: build production không có khung chat, CSP connect-src chỉ self',
-  { skip: process.env.PUBLIC_CHAT_WIDGET === '1' && 'dist/ đang build với PUBLIC_CHAT_WIDGET=1' }, () => {
+  { skip: process.env.PUBLIC_CHAT_WIDGET === '1' && process.env.VIPG_CHAT_UNRETIRE === '1' && 'dist/ đang build với khung chat bật' }, () => {
   const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
   assert.doesNotMatch(html, /phong-chat|data-cc-|cc-fab|cc-panel/, 'cả markup lẫn CSS của khung chat không được lọt vào');
   assert.match(cspOf(html), /connect-src 'self';/);
@@ -28,7 +28,7 @@ test('mặc định TẮT: build production không có khung chat, CSP connect-s
 });
 
 test('bật PUBLIC_CHAT_WIDGET=1: khung + nút nổi + sheet; CSP mở đúng origin API; script không dùng innerHTML', () => {
-  const out = build('./dist-chat-test', { PUBLIC_CHAT_WIDGET: '1' });
+  const out = build('./dist-chat-test', { PUBLIC_CHAT_WIDGET: '1', VIPG_CHAT_UNRETIRE: '1' });
   try {
     const html = readFileSync(join(out, 'index.html'), 'utf8');
     assert.match(html, /<h2 id="cc-title"[^>]*>Phòng chat chung VIP GROUP<\/h2>/);
@@ -50,7 +50,7 @@ test('bật PUBLIC_CHAT_WIDGET=1: khung + nút nổi + sheet; CSP mở đúng or
 });
 
 test('PUBLIC_CHAT_API_BASE rỗng + VIPG_BASE=/demo-home/: gọi cùng origin, CSP chỉ self, tài nguyên dưới /demo-home/', () => {
-  const out = build('./dist-chat-test-demo', { PUBLIC_CHAT_WIDGET: '1', PUBLIC_CHAT_API_BASE: '', VIPG_BASE: '/demo-home/' });
+  const out = build('./dist-chat-test-demo', { PUBLIC_CHAT_WIDGET: '1', VIPG_CHAT_UNRETIRE: '1', PUBLIC_CHAT_API_BASE: '', VIPG_BASE: '/demo-home/' });
   try {
     const html = readFileSync(join(out, 'index.html'), 'utf8');
     assert.match(html, /data-cc-root data-api(="")? data-join/, 'data-api rỗng');
@@ -64,7 +64,7 @@ test('PUBLIC_CHAT_API_BASE rỗng + VIPG_BASE=/demo-home/: gọi cùng origin, C
 });
 
 test('PUBLIC_CHAT_API_BASE sai định dạng → build dừng', () => {
-  const r = spawnSync('npx', ['astro', 'build'], { cwd: root, encoding: 'utf8', env: { ...process.env, VIPG_OUTDIR: './dist-chat-test-bad', PUBLIC_CHAT_WIDGET: '1', PUBLIC_CHAT_API_BASE: 'javascript:alert(1)' } });
+  const r = spawnSync('npx', ['astro', 'build'], { cwd: root, encoding: 'utf8', env: { ...process.env, VIPG_OUTDIR: './dist-chat-test-bad', PUBLIC_CHAT_WIDGET: '1', VIPG_CHAT_UNRETIRE: '1', PUBLIC_CHAT_API_BASE: 'javascript:alert(1)' } });
   rmSync(join(root, 'dist-chat-test-bad'), { recursive: true, force: true });
   assert.notEqual(r.status, 0);
 });
@@ -76,4 +76,15 @@ test('rewriteHtml: gắn base cho href/src/srcset tuyệt đối, giữ URL ngo�
 
 test('mock + kịch bản Playwright có trong repo', () => {
   for (const f of ['tests/chat-widget/mock-server.mjs', 'tests/chat-widget/run.mjs', 'tests/chat-widget/README.md']) assert.ok(existsSync(join(root, f)), f);
+});
+
+test('VIPG-WEB-048: khung đã NGỪNG — build như production (PUBLIC_CHAT_WIDGET=1, không VIPG_CHAT_UNRETIRE) KHÔNG có khung chat', () => {
+  const out = build('./dist-chat-retired', { PUBLIC_CHAT_WIDGET: '1' });
+  try {
+    const html = readFileSync(join(out, 'index.html'), 'utf8');
+    assert.doesNotMatch(html, /phong-chat|data-cc-|cc-fab|cc-panel|Phòng chat chung/);
+    assert.match(cspOf(html), /connect-src 'self';/, 'CSP không mở origin API chat');
+    const astroDir = join(out, '_astro');
+    assert.ok(!existsSync(astroDir) || !readdirSync(astroDir).some((f) => /CommunityChat|community-chat/i.test(f)));
+  } finally { rmSync(out, { recursive: true, force: true }); }
 });

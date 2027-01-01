@@ -2,6 +2,7 @@
 /**
  * Chính sách bảo mật dữ liệu cá nhân — VIPG-WEB-023, mở rộng VIPG-WEB-042 (10/12/2026):
  * thêm tài khoản VIP ID, đơn hàng, thanh toán, lệnh giao, phòng chat, ứng dụng/Zalo Mini App (phục vụ thông báo TMĐT).
+ * VIPG-WEB-048 (owner 01/01/2027): bỏ dòng «Phòng chat cộng đồng» — VIP CHAT đã ngừng.
  * Theo pháp luật về bảo vệ dữ liệu cá nhân hiện hành. Owner/pháp chế cần duyệt câu chữ trước khi phát hành.
  */
 import PolicyPage from '../components/PolicyPage.astro';
@@ -26,7 +27,6 @@ const n = company.name;
         <tr><td>Đặt hàng VIP SHOP / đặt hộ / vận chuyển</td><td>Tên người đặt, số điện thoại, địa chỉ nhận, ghi chú, sản phẩm, lịch sử đơn và báo giá</td></tr>
         <tr><td>Thanh toán</td><td>Số tiền, mã đơn, mã giao dịch ngân hàng, tên tài khoản chuyển (để đối soát và hoàn tiền)</td></tr>
         <tr><td>Gửi lệnh giao nội địa</td><td>Mã khách, số điện thoại, địa chỉ và vị trí điểm giao, số điện thoại người nhận, mã kiện</td></tr>
-        <tr><td>Phòng chat cộng đồng</td><td>Tên hiển thị, nội dung tin nhắn (công khai với người xem phòng chat)</td></tr>
         <tr><td>Ứng dụng / Zalo Mini App</td><td>Định danh tài khoản Zalo và số điện thoại Zalo (chỉ khi bạn cho phép), mã thiết bị để gửi thông báo</td></tr>
         <tr><td>Tự động</td><td>Địa chỉ IP, loại trình duyệt, nhật ký truy cập phục vụ bảo mật và chống gian lận</td></tr>
       </tbody>
