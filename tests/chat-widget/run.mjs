@@ -15,7 +15,7 @@ const PW = process.env.PLAYWRIGHT ?? '/Users/viporder/Projects/vip-group-khoqctq
 const OUT = process.env.CHAT_EVIDENCE_DIR ?? '/Users/viporder/Projects/vip-group-khoqctq-chat/docs/evidence/vip-chat';
 const MOCK_PORT = 4399, WEB_PORT = 4398;
 const API = `http://127.0.0.1:${MOCK_PORT}`, WEB = `http://127.0.0.1:${WEB_PORT}`;
-const ENV = { ...process.env, PUBLIC_CHAT_WIDGET: '1', PUBLIC_CHAT_API_BASE: API, VIPG_OUTDIR: './dist-chat' };
+const ENV = { ...process.env, PUBLIC_CHAT_WIDGET: '1', VIPG_CHAT_UNRETIRE: '1', PUBLIC_CHAT_API_BASE: API, VIPG_OUTDIR: './dist-chat' };
 mkdirSync(OUT, { recursive: true });
 
 const { chromium, webkit } = await import(PW);
