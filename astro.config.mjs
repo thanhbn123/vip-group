@@ -22,7 +22,10 @@ const PORTAL_OVERRIDE = /** @type {any} */ (globalThis).process?.env?.VIPG_PORTA
 //   PUBLIC_CHAT_API_BASE=<url>      → gốc API (mặc định https://khachhang.vipgroup.com.vn).
 //   PUBLIC_CHAT_API_BASE=           → (đặt RỖNG) gọi cùng origin '/portal/public/community' — bản demo cùng máy chủ CRM.
 const ENV = /** @type {any} */ (globalThis).process?.env ?? {};
-const CHAT_ENABLED = ENV.PUBLIC_CHAT_WIDGET === '1';
+// VIPG-WEB-048 (owner 01/01/2027): BỎ VIP CHAT phía khách + nội bộ → khung đã NGỪNG, kể cả khi production.yml còn PUBLIC_CHAT_WIDGET=1.
+// Chỉ bật lại được khi build thêm VIPG_CHAT_UNRETIRE=1 (kiểm thử giữ mã khung; muốn bật thật phải sửa dòng này + CRM CHAT_ENABLED=1).
+const CHAT_RETIRED = ENV.VIPG_CHAT_UNRETIRE !== '1';
+const CHAT_ENABLED = ENV.PUBLIC_CHAT_WIDGET === '1' && !CHAT_RETIRED;
 const CHAT_API_BASE = (ENV.PUBLIC_CHAT_API_BASE === undefined ? 'https://khachhang.vipgroup.com.vn' : String(ENV.PUBLIC_CHAT_API_BASE).trim()).replace(/\/+$/, '');
 let CHAT_ORIGIN = '';
 if (CHAT_ENABLED && CHAT_API_BASE) {
